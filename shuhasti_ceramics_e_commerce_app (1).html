@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shuhasti Ceramics | Crafted for a Better Tomorrow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#FCF9F2',
+              100: '#F5EFE0',
+              200: '#E8D9B5',
+              500: '#0A3161',
+              600: '#06244A',
+              700: '#002147',
+              800: '#001733',
+              900: '#000F24',
+            },
+            gold: {
+              300: '#E5C675',
+              400: '#D4AF37',
+              500: '#C59A3E',
+              600: '#A67C2B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FCF9F2;
+      color: #061E3A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .animate-slideUp { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .whatsapp-pulse { animation: pulseSoft 2.5s infinite ease-in-out; }
+    .product-svg-box svg {
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover .product-svg-box svg {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="pb-20 md:pb-8 min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-brand-800 text-gold-300 text-[11px] sm:text-xs py-1.5 px-3 border-b border-gold-500/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span><i class="fa-solid fa-location-dot mr-1"></i>Khurja, Uttar Pradesh</span>
+        <span class="hidden sm:inline opacity-50">|</span>
+        <span class="hidden sm:inline"><i class="fa-solid fa-truck-fast mr-1"></i>Free Delivery above ₹499</span>
+      </div>
+      <div class="flex items-center gap-3 text-white">
+        <a href="tel:+9186301393939" class="hover:text-gold-300 transition"><i class="fa-solid fa-phone mr-1 text-gold-400"></i>+91 86301393939</a>
+        <span class="opacity-50">/</span>
+        <a href="tel:+919528500577" class="hover:text-gold-300 transition">+91 9528500577</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#FCF9F2]/95 backdrop-blur border-b border-gold-500/30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand Logo -->
+        <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
+          <div class="relative w-12 h-10 sm:w-14 sm:h-11 rounded-xl bg-brand-50 border border-gold-500/50 flex items-center justify-center overflow-hidden shadow-sm">
+            <img src="9154.jpg" alt="Shuhasti Ceramics Logo" class="w-full h-full object-contain p-0.5"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full bg-gradient-to-br from-brand-700 to-brand-900 text-gold-400 flex items-center justify-center font-extrabold text-sm">SC</div>
+          </div>
+          <div>
+            <div class="font-extrabold text-brand-700 text-base sm:text-lg leading-none tracking-tight">Shuhasti Ceramics</div>
+            <div class="text-[10px] sm:text-[11px] text-gold-600 font-semibold leading-tight mt-0.5">Crafted for a Better Tomorrow</div>
+          </div>
+        </button>
+
+        <!-- Search Bar (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-xl relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-600 text-sm"></i>
+          <input id="desktopSearch" type="text" placeholder="Search mugs, bathroom sets, vases, 6-pc cup sets..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-10 pr-4 py-2 rounded-xl border border-gold-500/40 bg-white text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-brand-700 transition" />
+        </div>
+          <div>
+            <div class="font-extrabold text-brand-700 text-base sm:text-lg leading-none tracking-tight">Shuhasti Ceramics</div>
+            <div class="text-[10px] sm:text-[11px] text-gray-500 font-medium leading-tight mt-0.5">Crafted for a Better Tomorrow</div>
+          </div>
+        </button>
+
+        <!-- Search Bar (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-xl relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input id="desktopSearch" type="text" placeholder="Search mugs, bathroom sets, vases, 6-pc cup sets..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-300 bg-gray-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 transition" />
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-gray-700">
+          <button onclick="switchTab('home')" id="nav-home" class="px-3 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Home</button>
+          <button onclick="switchTab('bulk')" id="nav-bulk" class="px-3 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Bulk Orders</button>
+          <button onclick="switchTab('track')" id="nav-track" class="px-3 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Track Order</button>
+        </nav>
+
+        <!-- Action Icons -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Auth / Account Button -->
+          <div class="relative" id="authHeaderContainer">
+            <button onclick="openAuthModal('login')" id="authLoginBtn" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-gold-300 border border-gold-500/40 text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+              <i class="fa-regular fa-user text-xs"></i>
+              <span class="hidden sm:inline">Login / Sign Up</span>
+              <span class="sm:hidden">Login</span>
+            </button>
+            <div id="authUserWrapper" class="hidden relative">
+              <button onclick="toggleAccountDropdown()" id="authUserBtn" class="px-2 sm:px-2.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-gold-500/40 text-xs font-bold flex items-center gap-1.5 transition">
+                <span id="authUserAvatar" class="w-6 h-6 rounded-full bg-brand-700 text-gold-300 flex items-center justify-center text-[10px] font-extrabold">U</span>
+                <span id="authUserName" class="hidden sm:inline max-w-[90px] truncate">Account</span>
+                <i class="fa-solid fa-chevron-down text-[9px] text-gold-600"></i>
+              </button>
+              <div id="accountDropdown" class="hidden absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-gold-500/40 py-1.5 z-50 animate-fadeIn">
+                <div class="px-3.5 py-2 border-b border-gray-100">
+                  <div id="dropdownUserName" class="text-xs font-extrabold text-brand-700 truncate">Customer</div>
+                  <div id="dropdownUserEmail" class="text-[10px] text-gray-500 truncate">email@example.com</div>
+                  <span id="dropdownAccountBadge" class="inline-block mt-1 text-[9px] font-bold bg-brand-50 text-brand-700 border border-gold-500/30 px-2 py-0.5 rounded-full">Retail Buyer</span>
+                </div>
+                <button onclick="openProfileModal(); toggleAccountDropdown();" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700 flex items-center gap-2 transition">
+                  <i class="fa-regular fa-id-card text-gold-600 w-4"></i>My Profile
+                </button>
+                <button onclick="switchTab('track'); toggleAccountDropdown();" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700 flex items-center gap-2 transition">
+                  <i class="fa-solid fa-box-open text-gold-600 w-4"></i>My Orders
+                </button>
+                <button onclick="logoutUser(); toggleAccountDropdown();" class="w-full text-left px-3.5 py-2 text-xs font-bold text-red-600 hover:bg-red-50 flex items-center gap-2 border-t border-gray-100 mt-1 transition">
+                  <i class="fa-solid fa-right-from-bracket w-4"></i>Logout
+                </button>
+              </div>
+            </div>
+          </div>
+          <button onclick="openWishlistModal()" class="relative p-2 rounded-xl hover:bg-gray-100 text-gray-700 transition" aria-label="Wishlist">
+            <i class="fa-regular fa-heart text-lg sm:text-xl"></i>
+            <span id="wishlistBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button onclick="openCartDrawer()" class="relative p-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 transition flex items-center gap-1.5" aria-label="Cart">
+            <i class="fa-solid fa-cart-shopping text-lg sm:text-xl"></i>
+            <span class="hidden sm:inline text-sm font-bold">Cart</span>
+            <span id="cartBadge" class="min-w-[20px] h-[20px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar (Mobile) -->
+      <div class="mt-2.5 md:hidden relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+        <input id="mobileSearch" type="text" placeholder="Search mugs, bathroom sets, vases..."
+          oninput="handleSearch(this.value)"
+          class="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-300 bg-gray-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600 transition" />
+      </div>
+    </div>
+
+    <!-- Horizontal Category Chips (Home Tab) -->
+    <div id="categoryChipsBar" class="border-t border-gray-100 bg-white">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryChips"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4">
+
+    <!-- ===================== HOME / CATALOGUE VIEW ===================== -->
+    <section id="view-home" class="space-y-5 animate-fadeIn">
+      <!-- Hero Promotional Carousel -->
+      <div class="relative rounded-2xl overflow-hidden shadow-lg bg-brand-800 text-white border border-gold-500/40">
+        <div id="heroSlides" class="relative h-48 sm:h-60 md:h-68">
+          <!-- Slide 1 -->
+          <div class="hero-slide absolute inset-0 bg-gradient-to-r from-brand-900 via-brand-700 to-[#0A3161] p-5 sm:p-10 flex items-center justify-between transition-opacity duration-500 opacity-100">
+            <div class="max-w-lg z-10">
+              <span class="inline-block bg-gold-500 text-brand-900 text-[10px] sm:text-xs font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wide mb-2">Direct from Khurja Factory</span>
+              <h1 class="text-xl sm:text-3xl md:text-4xl font-extrabold leading-tight text-white">Shuhasti Ceramics</h1>
+              <p class="text-xs sm:text-sm text-gold-300 font-medium mt-1">Crafted for a Better Tomorrow</p>
+              <p class="text-[11px] sm:text-xs text-amber-100/90 mt-1">Co-Founders: <span class="font-bold text-white">Shubham Garg &amp; Hardik Garg</span></p>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1.5">Use code <span class="font-bold bg-gold-500/25 text-gold-300 px-1.5 py-0.5 rounded border border-gold-400/40">SHUHASTI10</span> for 10% OFF above ₹499</p>
+              <div class="mt-3 sm:mt-4 flex flex-wrap gap-2">
+                <button onclick="scrollToProducts()" class="bg-gold-500 hover:bg-gold-400 text-brand-900 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition">Shop Now</button>
+                <button onclick="switchTab('bulk')" class="bg-white/10 border border-gold-400/50 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl hover:bg-white/20 transition">Bulk Quote</button>
+              </div>
+            </div>
+            <div class="hidden sm:flex items-center justify-center pr-4">
+              <div class="w-40 h-32 md:w-52 md:h-40 rounded-2xl bg-[#FCF9F2] p-2.5 shadow-xl border-2 border-gold-400 flex items-center justify-center">
+                <img src="9154.jpg" alt="Shuhasti Ceramics" class="w-full h-full object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden text-center">
+                  <div class="text-brand-700 font-extrabold text-2xl">SHUHASTI</div>
+                  <div class="text-gold-600 font-bold text-xs tracking-widest">CERAMICS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="hero-slide absolute inset-0 bg-gradient-to-r from-[#001733] via-brand-700 to-[#0E4A6B] p-5 sm:p-10 flex items-center justify-between transition-opacity duration-500 opacity-0 pointer-events-none">
+            <div class="max-w-lg z-10">
+              <span class="inline-block bg-gold-400 text-brand-900 text-[10px] sm:text-xs font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wide mb-2">Wholesale & Retail</span>
+              <h2 class="text-xl sm:text-3xl md:text-4xl font-extrabold leading-tight">Up to 20% OFF on Bulk Orders</h2>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1.5">Code <span class="font-bold bg-gold-500/25 text-gold-300 px-1.5 py-0.5 rounded border border-gold-400/40">BULK20</span> on orders above ₹2,999. Ideal for cafes, hotels & gifting.</p>
+              <button onclick="switchTab('bulk')" class="mt-3 sm:mt-4 bg-gold-500 hover:bg-gold-400 text-brand-900 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition">Explore Wholesale Rates</button>
+            </div>
+            <div class="hidden sm:flex items-center justify-center opacity-90 pr-4">
+              <svg class="w-36 h-36 md:w-44 md:h-44" viewBox="0 0 120 120" fill="none">
+                <rect x="20" y="34" width="36" height="58" rx="8" fill="#FCF9F2" stroke="#D4AF37" stroke-width="2"/>
+                <rect x="64" y="46" width="36" height="46" rx="8" fill="#F5EFE0" stroke="#D4AF37" stroke-width="2"/>
+                <rect x="30" y="24" width="16" height="10" rx="3" fill="#C59A3E"/>
+                <rect x="74" y="36" width="16" height="10" rx="3" fill="#C59A3E"/>
+                <circle cx="38" cy="64" r="7" fill="#002147"/>
+              </svg>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="hero-slide absolute inset-0 bg-gradient-to-r from-brand-900 via-[#1E3A5F] to-[#8C6D2B] p-5 sm:p-10 flex items-center justify-between transition-opacity duration-500 opacity-0 pointer-events-none">
+            <div class="max-w-lg z-10">
+              <span class="inline-block bg-gold-500 text-brand-900 text-[10px] sm:text-xs font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wide mb-2">Festive Combo Offer</span>
+              <h2 class="text-xl sm:text-3xl md:text-4xl font-extrabold leading-tight">15% OFF Bathroom & Cup Sets</h2>
+              <p class="text-xs sm:text-sm text-amber-100 mt-1.5">Apply <span class="font-bold bg-white/20 px-1.5 py-0.5 rounded">FESTIVE15</span> or <span class="font-bold bg-white/20 px-1.5 py-0.5 rounded">WELCOME100</span> at checkout.</p>
+              <button onclick="selectCategory('Bathroom Sets')" class="mt-3 sm:mt-4 bg-white text-brand-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow hover:bg-brand-50 transition">Shop Bathroom Sets</button>
+            </div>
+          </div>
+        </div>
+        <!-- Carousel Controls -->
+        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-20" id="heroDots">
+          <button onclick="goToSlide(0)" class="w-5 h-1.5 rounded-full bg-gold-400 transition-all"></button>
+          <button onclick="goToSlide(1)" class="w-2 h-1.5 rounded-full bg-white/50 transition-all"></button>
+          <button onclick="goToSlide(2)" class="w-2 h-1.5 rounded-full bg-white/50 transition-all"></button>
+        </div>
+      </div>
+
+      <!-- Trust & Offer Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
+        <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-truck-fast"></i></div>
+          <div><div class="text-xs font-bold text-gray-800">Free Delivery</div><div class="text-[11px] text-gray-500">Orders above ₹499</div></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-halved"></i></div>
+          <div><div class="text-xs font-bold text-gray-800">Safe Packaging</div><div class="text-[11px] text-gray-500">Breakage-proof foam</div></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-boxes-stacked"></i></div>
+          <div><div class="text-xs font-bold text-gray-800">Bulk Wholesale</div><div class="text-[11px] text-gray-500">Save up to 35%</div></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+          <div><div class="text-xs font-bold text-gray-800">UPI / Card / COD</div><div class="text-[11px] text-gray-500">Secure Checkout</div></div>
+        </div>
+      </div>
+
+      <!-- Active Coupons Strip -->
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-dashed border-emerald-400 shadow-sm">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-xs sm:text-sm font-bold text-gray-800 flex items-center gap-2"><i class="fa-solid fa-tags text-emerald-600"></i>Available Coupons & Offers</h3>
+          <span class="text-[11px] text-emerald-700 font-semibold">Tap to copy</span>
+        </div>
+        <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1" id="couponStrip"></div>
+      </div>
+
+      <!-- Catalogue Toolbar -->
+      <div id="productsSection" class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div>
+          <h2 class="text-base sm:text-xl font-extrabold text-gray-900" id="catalogueHeading">All Ceramics</h2>
+          <p class="text-xs text-gray-500" id="productCount">12 handcrafted products</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="sortSelect" class="text-xs font-semibold text-gray-600 hidden sm:inline">Sort:</label>
+          <select id="sortSelect" onchange="renderProducts()" class="text-xs sm:text-sm font-semibold bg-white border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-600">
+            <option value="popular">Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-14 bg-white rounded-2xl border border-gray-100">
+        <i class="fa-solid fa-mug-hot text-4xl text-gray-300 mb-3"></i>
+        <h3 class="font-bold text-gray-700">No ceramic products found</h3>
+        <p class="text-xs text-gray-500 mt-1">Try clearing your search or choosing another category.</p>
+        <button onclick="resetFilters()" class="mt-3 bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-xl">View All Products</button>
+      </div>
+    </section>
+
+    <!-- ===================== BULK ORDERS VIEW ===================== -->
+    <section id="view-bulk" class="hidden space-y-5 animate-fadeIn">
+      <div class="bg-gradient-to-r from-brand-700 to-brand-900 rounded-2xl p-6 sm:p-8 text-white shadow-md">
+        <span class="inline-block bg-amber-400 text-gray-900 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase mb-2">B2B & Wholesale Portal</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold">Bulk & Custom Ceramic Orders</h1>
+        <p class="text-sm text-rose-100 mt-2 max-w-2xl">Direct factory pricing from Khurja, Uttar Pradesh for retailers, cafes, hotels, corporate gifting, and international importers. Custom logo printing & gift box packaging available.</p>
+        <div class="mt-4 flex flex-wrap gap-3 text-xs sm:text-sm font-semibold">
+          <span class="bg-white/15 px-3 py-1.5 rounded-lg"><i class="fa-solid fa-check mr-1.5 text-emerald-300"></i>12+ pcs: 15% OFF</span>
+          <span class="bg-white/15 px-3 py-1.5 rounded-lg"><i class="fa-solid fa-check mr-1.5 text-emerald-300"></i>48+ pcs: 25% OFF</span>
+          <span class="bg-white/15 px-3 py-1.5 rounded-lg"><i class="fa-solid fa-check mr-1.5 text-emerald-300"></i>100+ pcs: 35% OFF</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-5">
+        <!-- Quote Calculator Form -->
+        <div class="md:col-span-3 bg-white rounded-2xl p-5 sm:p-6 border border-gray-200 shadow-sm">
+          <h2 class="text-lg font-extrabold text-gray-900 mb-4"><i class="fa-solid fa-calculator text-brand-600 mr-2"></i>Get Instant Wholesale Quote</h2>
+          <form id="bulkQuoteForm" onsubmit="submitBulkQuote(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Select Product</label>
+              <select id="bulkProduct" onchange="updateBulkEstimate()" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none"></select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Quantity (Pieces)</label>
+                <input id="bulkQty" type="number" min="12" value="48" oninput="updateBulkEstimate()" required
+                  class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Company / Store Name</label>
+                <input id="bulkCompany" type="text" placeholder="e.g. Royal Cafe" required
+                  class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">City / Country</label>
+                <input id="bulkCity" type="text" placeholder="e.g. Delhi, India" required
+                  class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Phone / WhatsApp</label>
+                <input id="bulkPhone" type="tel" placeholder="+91 XXXXX XXXXX" required
+                  class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Live Estimate Box -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-emerald-800 uppercase">Estimated Wholesale Total</div>
+                <div id="bulkEstimateTier" class="text-[11px] text-emerald-700">25% Bulk Discount applied</div>
+              </div>
+              <div class="text-right">
+                <div id="bulkEstimateTotal" class="text-2xl font-extrabold text-emerald-800">₹0</div>
+                <div id="bulkEstimateUnit" class="text-[11px] text-emerald-700">₹0 / pc</div>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
+              <button type="submit" onclick="bulkTargetPhone='86301393939'" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 shadow transition">
+                <i class="fa-brands fa-whatsapp text-lg"></i>Inquiry to 86301393939
+              </button>
+              <button type="submit" onclick="bulkTargetPhone='9528500577'" class="w-full bg-gray-900 hover:bg-black text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 shadow transition">
+                <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>Inquiry to 9528500577
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Wholesale Contact Card -->
+        <div class="md:col-span-2 space-y-4">
+          <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm space-y-3">
+            <h3 class="font-extrabold text-gray-900">Direct Factory Desk</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">Speak directly with our co-founders <strong>Shubham Garg &amp; Hardik Garg</strong> for container loads, custom glazing, and distributor margins.</p>
+            <div class="space-y-2.5 pt-2 text-sm">
+              <a href="tel:+9186301393939" class="flex items-center gap-3 p-2.5 rounded-xl bg-gray-50 hover:bg-brand-50 transition">
+                <div class="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center"><i class="fa-solid fa-phone"></i></div>
+                <div><div class="font-bold text-gray-900">+91 86301393939</div><div class="text-[11px] text-gray-500">Sales &amp; WhatsApp</div></div>
+              </a>
+              <a href="tel:+919528500577" class="flex items-center gap-3 p-2.5 rounded-xl bg-gray-50 hover:bg-brand-50 transition">
+                <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i class="fa-brands fa-whatsapp text-lg"></i></div>
+                <div><div class="font-bold text-gray-900">+91 9528500577</div><div class="text-[11px] text-gray-500">Bulk &amp; Dispatch Desk</div></div>
+              </a>
+              <a href="tel:+919368238559" class="flex items-center gap-3 p-2.5 rounded-xl bg-gray-50 hover:bg-brand-50 transition">
+                <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i class="fa-brands fa-whatsapp text-lg"></i></div>
+                <div><div class="font-bold text-gray-900">+91 9368238559</div><div class="text-[11px] text-gray-500">Bulk & Dispatch Desk</div></div>
+              </a>
+              <div class="flex items-center gap-3 p-2.5 rounded-xl bg-gray-50">
+                <div class="w-9 h-9 rounded-lg bg-gray-800 text-white flex items-center justify-center"><i class="fa-solid fa-envelope"></i></div>
+                <div class="min-w-0"><div class="font-bold text-gray-900 text-xs sm:text-sm truncate">shuhasticeramics2026@outlook.com</div><div class="text-[11px] text-gray-500">Official Email</div></div>
+              </div>
+              <div class="flex items-center gap-3 p-2.5 rounded-xl bg-gray-50">
+                <div class="w-9 h-9 rounded-lg bg-pink-600 text-white flex items-center justify-center"><i class="fa-brands fa-instagram text-lg"></i></div>
+                <div><div class="font-bold text-gray-900">@shuhasti_ceramics_2026</div><div class="text-[11px] text-gray-500">Follow for new launches</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ORDER TRACKING VIEW ===================== -->
+    <section id="view-track" class="hidden space-y-5 animate-fadeIn max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200 shadow-sm">
+        <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900"><i class="fa-solid fa-location-crosshairs text-brand-600 mr-2"></i>Track Your Order</h1>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">Enter your Order ID to view live dispatch status from our Khurja facility.</p>
+        <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+          <input id="trackOrderInput" type="text" placeholder="e.g. SC-2026-1042"
+            class="flex-1 rounded-xl border border-gray-300 px-4 py-2.5 text-sm font-semibold uppercase focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+          <button onclick="trackOrderByInput()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow transition">Track Now</button>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-gray-500 font-medium">Quick demo orders:</span>
+          <button onclick="quickTrack('SC-2026-1042')" class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-bold hover:bg-brand-100">SC-2026-1042</button>
+          <button onclick="quickTrack('SC-2026-1088')" class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-bold hover:bg-brand-100">SC-2026-1088</button>
+        </div>
+      </div>
+
+      <!-- Tracking Result -->
+      <div id="trackResultContainer"></div>
+
+      <!-- Recent Orders List -->
+      <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-extrabold text-gray-900">All Saved Orders</h3>
+          <button onclick="toggleAdminLogisticsPanel()" id="adminToggleBtn" class="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 border border-gold-500/40 hover:bg-brand-100 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-sliders"></i><span>Admin: Assign Logistics</span>
+          </button>
+        </div>
+        <div id="recentOrdersList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Built-in Logistics Admin / Update Panel -->
+      <div id="adminLogisticsPanel" class="hidden bg-white rounded-2xl p-5 sm:p-6 border-2 border-gold-500/60 shadow-md space-y-5 animate-fadeIn">
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-gray-100">
+          <div>
+            <span class="inline-block bg-brand-700 text-gold-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wide mb-1">Admin Portal • Shubham &amp; Hardik Garg</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-brand-700"><i class="fa-solid fa-truck-ramp-box text-gold-600 mr-2"></i>Assign Logistics, Courier &amp; AWB / LR</h3>
+            <p class="text-[11px] text-gray-500 mt-0.5">Update any existing order or add a new Order ID. Changes reflect immediately in the customer tracker.</p>
+          </div>
+          <button onclick="toggleAdminLogisticsPanel()" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <form onsubmit="saveAdminLogistics(event)" class="space-y-3.5">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Select Existing Order</label>
+              <select id="adminOrderSelect" onchange="populateAdminForm(this.value)" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-xs sm:text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-700 focus:outline-none"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Or Enter New Order ID</label>
+              <input id="adminOrderId" type="text" placeholder="e.g. SC-2026-1099" required
+                class="w-full rounded-xl border border-gray-300 px-3 py-2 text-xs sm:text-sm font-bold uppercase bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-700 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Order Status</label>
+              <select id="adminStatusStep" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-xs sm:text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-700 focus:outline-none">
+                <option value="0">0 - Order Placed</option>
+                <option value="1">1 - Packed at Khurja Facility</option>
+                <option value="2">2 - Logistics Assigned</option>
+                <option value="3">3 - In Transit</option>
+                <option value="4">4 - Delivered</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Courier / Transport Partner</label>
+              <select id="adminCourier" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-xs sm:text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-700 focus:outline-none">
+                <option value="Delhivery">Delhivery</option>
+                <option value="Blue Dart">Blue Dart</option>
+                <option value="XpressBees">XpressBees</option>
+                <option value="Ecom Express">Ecom Express</option>
+                <option value="DTDC">DTDC</option>
+                <option value="VRL Logistics">VRL Logistics</option>
+                <option value="Local Transport / Bilty">Local Transport / Bilty</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">AWB / LR Number</label>
+              <input id="adminAwb" type="text" placeholder="e.g. DLV88412904 or LR-4412"
+                class="w-full rounded-xl border border-gray-300 px-3 py-2 text-xs sm:text-sm font-semibold uppercase bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Estimated Delivery Date (ETA)</label>
+              <input id="adminEta" type="text" placeholder="e.g. 30 Dec 2026"
+                class="w-full rounded-xl border border-gray-300 px-3 py-2 text-xs sm:text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-700 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Live Tracking URL (Optional)</label>
+              <input id="adminTrackUrl" type="url" placeholder="https://www.delhivery.com/track/..."
+                class="w-full rounded-xl border border-gray-300 px-3 py-2 text-xs sm:text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Customer / City (for new orders)</label>
+              <input id="adminCustomer" type="text" placeholder="e.g. Amit Gupta, Delhi"
+                class="w-full rounded-xl border border-gray-300 px-3 py-2 text-xs sm:text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-brand-700 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="submit" class="bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow flex items-center gap-2 transition">
+              <i class="fa-solid fa-floppy-disk text-gold-400"></i>Save &amp; Update Tracker
+            </button>
+            <button type="button" onclick="resetOrdersToDemo()" class="bg-gray-100 hover:bg-red-50 hover:text-red-700 text-gray-700 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-rotate-left mr-1.5"></i>Reset to Demo Data
+            </button>
+          </div>
+        </form>
+
+        <!-- Optional Google Sheets Live Sync -->
+        <div class="bg-brand-50 rounded-xl p-4 border border-gold-500/40 space-y-2.5">
+          <div class="text-xs font-extrabold text-brand-700 flex items-center gap-1.5">
+            <i class="fa-solid fa-table text-emerald-600"></i>Google Sheets Live Sync (Optional)
+          </div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">Paste a published Google Sheet CSV or JSON URL with columns: <code class="bg-white px-1 rounded border text-[10px]">id, statusStep, courier, awb, eta, trackUrl, customer, total</code>.</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="gsheetUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
+              class="flex-1 text-xs rounded-xl border border-gray-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-700" />
+            <button type="button" onclick="syncOrdersFromSheet()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-xl shadow transition shrink-0">
+              <i class="fa-solid fa-arrows-rotate mr-1.5"></i>Sync Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 mt-10 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs sm:text-sm">
+      <div>
+        <div class="text-white font-extrabold text-lg">Shuhasti Ceramics</div>
+        <div class="text-rose-400 text-xs font-medium mb-2">Crafted for a Better Tomorrow</div>
+        <p class="text-gray-400 text-xs leading-relaxed">Co-Founders: <strong class="text-white">Shubham Garg &amp; Hardik Garg</strong>. Premium handcrafted stoneware, mugs, bathroom sets, and giftware manufactured in Khurja, Uttar Pradesh, India.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-2">Quick Links</h4>
+        <ul class="space-y-1.5 text-xs">
+          <li><button onclick="switchTab('home')" class="hover:text-white">All Products</button></li>
+          <li><button onclick="switchTab('bulk')" class="hover:text-white">Bulk / Wholesale Orders</button></li>
+          <li><button onclick="switchTab('track')" class="hover:text-white">Track Order</button></li>
+          <li><button onclick="openCartDrawer()" class="hover:text-white">Shopping Cart</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-2">Contact Us</h4>
+        <ul class="space-y-1.5 text-xs">
+          <li><i class="fa-solid fa-phone mr-2 text-rose-400"></i>+91 86301393939</li>
+          <li><i class="fa-solid fa-phone mr-2 text-rose-400"></i>+91 9528500577</li>
+          <li><i class="fa-solid fa-envelope mr-2 text-rose-400"></i>shuhasticeramics2026@outlook.com</li>
+          <li><i class="fa-brands fa-instagram mr-2 text-rose-400"></i>@shuhasti_ceramics_2026</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-2">Location</h4>
+        <p class="text-xs text-gray-400 leading-relaxed"><i class="fa-solid fa-location-dot mr-1.5 text-rose-400"></i>Khurja, Uttar Pradesh, India<br/>Ceramic City of India</p>
+        <div class="mt-3 flex gap-2">
+          <span class="bg-gray-800 px-2.5 py-1 rounded text-[10px] font-bold">UPI</span>
+          <span class="bg-gray-800 px-2.5 py-1 rounded text-[10px] font-bold">Cards</span>
+          <span class="bg-gray-800 px-2.5 py-1 rounded text-[10px] font-bold">COD</span>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 text-center py-3 text-[11px] text-gray-500">© 2026 Shuhasti Ceramics. All rights reserved.</div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 flex items-center justify-around py-1.5 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+    <button onclick="switchTab('home')" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-brand-700 font-bold text-[10px] px-3 py-1" data-tab="home">
+      <i class="fa-solid fa-house text-lg"></i><span>Home</span>
+    </button>
+    <button onclick="scrollToCategories()" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-gray-500 font-medium text-[10px] px-3 py-1" data-tab="categories">
+      <i class="fa-solid fa-grip text-lg"></i><span>Categories</span>
+    </button>
+    <button onclick="switchTab('bulk')" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-gray-500 font-medium text-[10px] px-3 py-1" data-tab="bulk">
+      <i class="fa-solid fa-boxes-stacked text-lg"></i><span>Bulk</span>
+    </button>
+    <button onclick="switchTab('track')" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-gray-500 font-medium text-[10px] px-3 py-1" data-tab="track">
+      <i class="fa-solid fa-truck-fast text-lg"></i><span>Track</span>
+    </button>
+    <button onclick="openCartDrawer()" class="relative flex flex-col items-center gap-0.5 text-gray-500 font-medium text-[10px] px-3 py-1">
+      <i class="fa-solid fa-cart-shopping text-lg"></i><span>Cart</span>
+      <span id="mobileCartBadge" class="absolute top-0 right-1.5 min-w-[16px] h-[16px] px-1 rounded-full bg-brand-600 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+    </button>
+  </nav>
+
+  <!-- Floating WhatsApp Support Button -->
+  <div class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col items-end gap-2">
+    <div id="waMenu" class="hidden bg-white rounded-2xl shadow-xl border border-gray-200 p-3 w-64 animate-fadeIn">
+      <div class="text-xs font-extrabold text-gray-800 mb-2 flex items-center justify-between">
+        <span><i class="fa-brands fa-whatsapp text-emerald-600 mr-1.5"></i>Chat with Shuhasti Ceramics</span>
+        <button onclick="toggleWaMenu()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-2">
+        <a href="https://wa.me/9186301393939?text=Hello%20Shuhasti%20Ceramics!%20I%20would%20like%20to%20inquire%20about%20your%20catalogue." target="_blank" rel="noopener"
+          class="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs font-bold transition">
+          <span>+91 86301393939<br/><span class="font-normal text-[10px] text-emerald-700">Retail &amp; Support</span></span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <a href="https://wa.me/919528500577?text=Hello%20Shuhasti%20Ceramics!%20I%20want%20to%20inquire%20about%20bulk%20wholesale%20orders." target="_blank" rel="noopener"
+          class="flex items-center justify-between p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 text-xs font-bold transition">
+          <span>+91 9528500577<br/><span class="font-normal text-[10px] text-gray-600">Bulk &amp; Wholesale</span></span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+    <button onclick="toggleWaMenu()" class="whatsapp-pulse w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg flex items-center justify-center text-2xl sm:text-3xl p-3.5 transition" aria-label="WhatsApp Support">
+      <i class="fa-brands fa-whatsapp"></i>
+    </button>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl max-h-[92vh] overflow-y-auto shadow-2xl animate-slideUp">
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Drawer -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-gray-50 w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="bg-white px-4 py-3.5 border-b border-gray-200 flex items-center justify-between">
+        <h2 class="font-extrabold text-gray-900 text-base flex items-center gap-2">
+          <i class="fa-solid fa-cart-shopping text-brand-600"></i>My Cart
+          <span id="cartDrawerCount" class="text-xs font-semibold text-gray-500">(0 items)</span>
+        </h2>
+        <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div id="cartDrawerBody" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+      <div id="cartDrawerFooter" class="bg-white border-t border-gray-200 p-4"></div>
+    </div>
+  </div>
+
+  <!-- Payment Gateway Modal -->
+  <div id="paymentModal" class="hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl animate-slideUp">
+      <div class="bg-gradient-to-r from-brand-800 to-brand-900 text-white p-4 flex items-center justify-between border-b border-gold-500/40">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-9 rounded-lg bg-[#FCF9F2] p-1 flex items-center justify-center shrink-0">
+            <img src="9154.jpg" alt="Shuhasti Ceramics" class="w-full h-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <span class="hidden text-brand-800 font-extrabold text-xs">SC</span>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-gold-300 font-semibold">Shuhasti Secure Checkout</div>
+            <div class="font-extrabold text-lg leading-tight" id="payModalAmount">₹0</div>
+          </div>
+        </div>
+        <button onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="paymentModalBody" class="p-4 max-h-[75vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlistModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[80vh] overflow-y-auto p-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <h3 class="font-extrabold text-gray-900"><i class="fa-solid fa-heart text-brand-600 mr-2"></i>Saved Wishlist</h3>
+        <button onclick="closeWishlistModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="wishlistContent" class="py-3 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Customer Auth Modal (Login / Create Account) -->
+  <div id="authModal" class="hidden fixed inset-0 z-[65] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#FCF9F2] w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl border border-gold-500/40 animate-slideUp">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-brand-800 via-brand-700 to-brand-900 p-4 flex items-center justify-between border-b border-gold-500/40 text-white">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-10 rounded-xl bg-[#FCF9F2] p-1 border border-gold-400 flex items-center justify-center shrink-0">
+            <img src="9154.jpg" alt="Shuhasti Ceramics Logo" class="w-full h-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <span class="hidden text-brand-800 font-extrabold text-xs">SC</span>
+          </div>
+          <div>
+            <div class="text-sm font-extrabold text-white leading-tight">Shuhasti Ceramics</div>
+            <div class="text-[10px] text-gold-300 font-medium">Customer &amp; Wholesale Account</div>
+          </div>
+        </div>
+        <button onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 bg-brand-100/70 p-1.5 gap-1 border-b border-gold-500/30">
+        <button id="authTabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-xs font-extrabold bg-brand-700 text-gold-300 shadow-sm transition">Login</button>
+        <button id="authTabSignup" onclick="switchAuthTab('signup')" class="py-2 rounded-xl text-xs font-bold text-brand-700 hover:bg-white/60 transition">Create Account</button>
+      </div>
+
+      <div class="p-5 max-h-[75vh] overflow-y-auto">
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-brand-700 mb-1">Email Address</label>
+            <div class="relative">
+              <i class="fa-regular fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-gold-600 text-xs"></i>
+              <input id="loginEmail" type="email" required placeholder="you@example.com"
+                class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-gold-500/40 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-bold text-brand-700">Password</label>
+              <button type="button" onclick="handleForgotPassword()" class="text-[11px] font-bold text-gold-600 hover:text-brand-700">Forgot Password?</button>
+            </div>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-gold-600 text-xs"></i>
+              <input id="loginPassword" type="password" required placeholder="Enter your password"
+                class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-gold-500/40 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+            </div>
+          </div>
+          <button type="submit" id="loginSubmitBtn" class="w-full bg-brand-700 hover:bg-brand-800 text-gold-300 font-extrabold text-sm py-3 rounded-xl shadow border border-gold-500/40 transition">
+            Login to Account
+          </button>
+          <button type="button" onclick="closeAuthModal()" class="w-full bg-white hover:bg-gray-50 text-brand-700 font-bold text-xs py-2.5 rounded-xl border border-gray-300 transition">
+            Continue as Guest
+          </button>
+        </form>
+
+        <!-- Create Account Form -->
+        <form id="signupForm" onsubmit="handleSignupSubmit(event)" class="hidden space-y-3">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-emerald-800 font-semibold flex items-center gap-2">
+            <i class="fa-solid fa-gift text-emerald-600"></i>
+            <span>New customers get <strong>₹100 OFF</strong> with code <strong>WELCOME100</strong>!</span>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-700 mb-1">Full Name</label>
+            <input id="signupName" type="text" required placeholder="e.g. Amit Sharma"
+              class="w-full px-3 py-2 rounded-xl border border-gold-500/40 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-700 mb-1">Mobile Number (+91)</label>
+            <input id="signupPhone" type="tel" required placeholder="+91 9876543210"
+              class="w-full px-3 py-2 rounded-xl border border-gold-500/40 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-700 mb-1">Email Address</label>
+            <input id="signupEmail" type="email" required placeholder="you@example.com"
+              class="w-full px-3 py-2 rounded-xl border border-gold-500/40 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-700 mb-1">Password</label>
+            <input id="signupPassword" type="password" required minlength="6" placeholder="Min. 6 characters"
+              class="w-full px-3 py-2 rounded-xl border border-gold-500/40 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-700 mb-1.5">Account Type</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="accountType" value="Retail Buyer" checked class="peer sr-only" />
+                <div class="text-center py-2 px-2 rounded-xl border border-gray-300 bg-white text-[11px] font-bold text-gray-600 peer-checked:border-brand-700 peer-checked:bg-brand-700 peer-checked:text-gold-300 transition">
+                  <i class="fa-solid fa-bag-shopping mr-1"></i>Retail Buyer
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="accountType" value="Wholesale & Bulk Buyer" class="peer sr-only" />
+                <div class="text-center py-2 px-2 rounded-xl border border-gray-300 bg-white text-[11px] font-bold text-gray-600 peer-checked:border-brand-700 peer-checked:bg-brand-700 peer-checked:text-gold-300 transition">
+                  <i class="fa-solid fa-boxes-stacked mr-1"></i>Wholesale / Bulk
+                </div>
+              </label>
+            </div>
+          </div>
+          <button type="submit" id="signupSubmitBtn" class="w-full bg-gold-500 hover:bg-gold-400 text-brand-900 font-extrabold text-sm py-3 rounded-xl shadow transition">
+            Create Account
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Profile Modal -->
+  <div id="profileModal" class="hidden fixed inset-0 z-[65] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl border border-gold-500/40 animate-slideUp">
+      <div class="bg-brand-800 text-white p-4 flex items-center justify-between border-b border-gold-500/40">
+        <div class="font-extrabold text-sm flex items-center gap-2"><i class="fa-regular fa-id-card text-gold-400"></i>My Profile</div>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="profileModalContent" class="p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[70] bg-gray-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2"></div>
+
+  <script>
+    // ==================== PRODUCT CATALOGUE ====================
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Handcrafted Ceramic Coconut Shape Mug with Lid & Steel Straw (Brown & Cream)",
+        category: "Mugs & Cups",
+        price: 399,
+        mrp: 699,
+        rating: 4.8,
+        reviews: 342,
+        bg: "from-amber-50 to-orange-100",
+        tag: "Bestseller",
+        desc: "Tropical coconut-inspired stoneware mug with fitted lid and reusable stainless steel straw. Perfect for iced coffee, smoothies, and gifting.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <line x1="68" y1="12" x2="58" y2="54" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="60" cy="96" rx="28" ry="7" fill="#000" opacity="0.08"/>
+          <path d="M28 52c0 24 14 42 32 42s32-18 32-42H28z" fill="#78350F"/>
+          <path d="M28 52c0 14 14 24 32 24s32-10 32-24" fill="#92400E" opacity="0.6"/>
+          <path d="M26 52c0-8 15-14 34-14s34 6 34 14c0 6-15 11-34 11s-34-5-34-11z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+          <ellipse cx="60" cy="49" rx="7" ry="3" fill="#451A03" opacity="0.4"/>
+        </svg>`
+      },
+      {
+        id: 2,
+        name: "Character Hat-Lid Ceramic Coffee Mug (1 Pc)",
+        category: "Mugs & Cups",
+        price: 329,
+        mrp: 549,
+        rating: 4.6,
+        reviews: 218,
+        bg: "from-rose-50 to-pink-100",
+        tag: "Trending",
+        desc: "Cute glazed ceramic mug topped with a sculpted character hat lid that keeps beverages warm longer.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <ellipse cx="58" cy="98" rx="26" ry="6" fill="#000" opacity="0.08"/>
+          <path d="M80 56h10c7 0 11 5 11 11s-4 11-11 11H80" fill="none" stroke="#F43F5E" stroke-width="6" stroke-linecap="round"/>
+          <rect x="30" y="48" width="52" height="46" rx="14" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="2"/>
+          <circle cx="47" cy="70" r="3" fill="#1F2937"/>
+          <circle cx="65" cy="70" r="3" fill="#1F2937"/>
+          <path d="M51 78q5 5 10 0" stroke="#F43F5E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M24 50h64l-8-18c-8-14-40-14-48 0l-8 18z" fill="#E11D48"/>
+          <circle cx="56" cy="24" r="7" fill="#FFF"/>
+        </svg>`
+      },
+      {
+        id: 3,
+        name: "Striped Ceramic Bathroom Set (Dispenser, Tumbler, Soap Dish & Toothbrush Holder)",
+        category: "Bathroom Sets",
+        price: 1199,
+        mrp: 1899,
+        rating: 4.9,
+        reviews: 164,
+        bg: "from-slate-50 to-sky-100",
+        tag: "4-Pc Set",
+        desc: "Elegant hand-striped ceramic 4-piece bathroom accessory set with rust-free pump dispenser for a hotel-like vanity.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <ellipse cx="60" cy="96" rx="44" ry="6" fill="#000" opacity="0.08"/>
+          <rect x="18" y="44" width="26" height="48" rx="6" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+          <path d="M18 58h26M18 70h26M18 82h26" stroke="#334155" stroke-width="2"/>
+          <rect x="27" y="34" width="8" height="10" fill="#94A3B8"/>
+          <path d="M22 34h16l2 4h-4" stroke="#475569" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <rect x="50" y="58" width="20" height="34" rx="5" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+          <path d="M50 70h20M50 82h20" stroke="#334155" stroke-width="2"/>
+          <rect x="76" y="76" width="28" height="14" rx="6" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+        </svg>`
+      },
+      {
+        id: 4,
+        name: "White Minimalist Ceramic Bathroom Set (4-Piece)",
+        category: "Bathroom Sets",
+        price: 1099,
+        mrp: 1699,
+        rating: 4.7,
+        reviews: 129,
+        bg: "from-gray-50 to-stone-200",
+        tag: "Minimalist",
+        desc: "Matte ivory minimalist stoneware bath set featuring soap dispenser, toothbrush holder, tumbler, and soap tray.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <ellipse cx="60" cy="96" rx="44" ry="6" fill="#000" opacity="0.08"/>
+          <rect x="20" y="46" width="28" height="46" rx="8" fill="#FAF9F6" stroke="#D6D3D1" stroke-width="2"/>
+          <rect x="30" y="36" width="8" height="10" fill="#A8A29E"/>
+          <path d="M25 36h18" stroke="#78716C" stroke-width="3" stroke-linecap="round"/>
+          <rect x="54" y="60" width="22" height="32" rx="6" fill="#FAF9F6" stroke="#D6D3D1" stroke-width="2"/>
+          <rect x="82" y="78" width="24" height="12" rx="5" fill="#FAF9F6" stroke="#D6D3D1" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        id: 5,
+        name: "6-Piece Designer Ceramic Cup Set (Packaged Box)",
+        category: "6-Pc Gift Sets",
+        price: 699,
+        mrp: 1199,
+        rating: 4.8,
+        reviews: 512,
+        bg: "from-amber-50 to-rose-100",
+        tag: "Gift Box",
+        desc: "Luxury 6-piece tea/coffee cup set nestled in a sturdy presentation box. Ideal for weddings, housewarmings & corporate gifting.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <rect x="14" y="30" width="92" height="66" rx="8" fill="#991B1B" opacity="0.12" stroke="#991B1B" stroke-width="2"/>
+          <rect x="24" y="40" width="20" height="20" rx="5" fill="#FFF" stroke="#B91C1C" stroke-width="1.5"/>
+          <rect x="50" y="40" width="20" height="20" rx="5" fill="#FEF3C7" stroke="#B91C1C" stroke-width="1.5"/>
+          <rect x="76" y="40" width="20" height="20" rx="5" fill="#FFF" stroke="#B91C1C" stroke-width="1.5"/>
+          <rect x="24" y="68" width="20" height="20" rx="5" fill="#FEF3C7" stroke="#B91C1C" stroke-width="1.5"/>
+          <rect x="50" y="68" width="20" height="20" rx="5" fill="#FFF" stroke="#B91C1C" stroke-width="1.5"/>
+          <rect x="76" y="68" width="20" height="20" rx="5" fill="#FEF3C7" stroke="#B91C1C" stroke-width="1.5"/>
+        </svg>`
+      },
+      {
+        id: 6,
+        name: "Daisy Floral Ceramic Coffee Mug",
+        category: "Mugs & Cups",
+        price: 279,
+        mrp: 499,
+        rating: 4.7,
+        reviews: 287,
+        bg: "from-yellow-50 to-amber-100",
+        tag: "Hand-Painted",
+        desc: "Bright embossed white daisies with sunny yellow centers on a creamy matte stoneware body.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <ellipse cx="56" cy="96" rx="26" ry="6" fill="#000" opacity="0.08"/>
+          <path d="M78 48h10c7 0 11 5 11 11s-4 11-11 11H78" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+          <rect x="28" y="38" width="50" height="54" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="2"/>
+          <circle cx="53" cy="64" r="5" fill="#F59E0B"/>
+          <circle cx="53" cy="54" r="4" fill="#fff" stroke="#E5E7EB"/>
+          <circle cx="53" cy="74" r="4" fill="#fff" stroke="#E5E7EB"/>
+          <circle cx="43" cy="64" r="4" fill="#fff" stroke="#E5E7EB"/>
+          <circle cx="63" cy="64" r="4" fill="#fff" stroke="#E5E7EB"/>
+        </svg>`
+      },
+      {
+        id: 7,
+        name: "Bow Accent Ceramic Serving Bowl",
+        category: "Bowls & Vases",
+        price: 449,
+        mrp: 749,
+        rating: 4.8,
+        reviews: 156,
+        bg: "from-pink-50 to-rose-100",
+        tag: "Coquette",
+        desc: "Aesthetic glazed serving bowl accented with a sculpted ribbon bow. Great for desserts, ramen, salads, or vanity storage.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <ellipse cx="60" cy="92" rx="32" ry="6" fill="#000" opacity="0.08"/>
+          <path d="M18 52h84c0 24-18 38-42 38S18 76 18 52z" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2"/>
+          <ellipse cx="60" cy="52" rx="42" ry="10" fill="#FFE4E6" stroke="#F43F5E" stroke-width="1.5"/>
+          <path d="M60 66c-8-10-16-4-12 4 4 8 12-4 12-4zm0 0c8-10 16-4 12 4-4 8-12-4-12-4z" fill="#E11D48"/>
+          <circle cx="60" cy="66" r="3" fill="#9F1239"/>
+        </svg>`
+      },
+      {
+        id: 8,
+        name: "Hand-Painted Tulip Ceramic Mug",
+        category: "Mugs & Cups",
+        price: 299,
+        mrp: 529,
+        rating: 4.9,
+        reviews: 405,
+        bg: "from-emerald-50 to-pink-50",
+        tag: "Top Rated",
+        desc: "Artisan-painted tulip blossoms with leafy stems on a smooth cream glaze. Microwave & dishwasher safe.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <ellipse cx="56" cy="96" rx="26" ry="6" fill="#000" opacity="0.08"/>
+          <path d="M78 48h10c7 0 11 5 11 11s-4 11-11 11H78" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+          <rect x="28" y="38" width="50" height="54" rx="14" fill="#FFF" stroke="#E5E7EB" stroke-width="2"/>
+          <path d="M53 80V60" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+          <path d="M53 74c-6-2-9-8-9-8s6 1 9 8zm0-2c6-2 9-8 9-8s-6 1-9 8z" fill="#10B981"/>
+          <path d="M45 58c0-8 8-12 8-4 0-8 8-4 8 4 0 6-4 10-8 10s-8-4-8-10z" fill="#EC4899"/>
+        </svg>`
+      },
+      {
+        id: 9,
+        name: "Leaf & Scalloped Ceramic Cup & Saucer Set",
+        category: "6-Pc Gift Sets",
+        price: 499,
+        mrp: 799,
+        rating: 4.7,
+        reviews: 193,
+        bg: "from-green-50 to-emerald-100",
+        tag: "Tea Time",
+        desc: "Charming scalloped saucer paired with a ribbed teacup featuring subtle botanical leaf relief.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <ellipse cx="60" cy="86" rx="44" ry="10" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+          <path d="M36 48h44v18c0 12-10 20-22 20s-22-8-22-20V48z" fill="#FFF" stroke="#059669" stroke-width="2"/>
+          <path d="M80 54h7c5 0 8 4 8 8s-3 8-8 8h-7" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+          <path d="M50 66c6-8 14-8 18 0-6 6-12 6-18 0z" fill="#10B981"/>
+        </svg>`
+      },
+      {
+        id: 10,
+        name: "Aesthetic Ceramic Face Vase",
+        category: "Bowls & Vases",
+        price: 549,
+        mrp: 899,
+        rating: 4.8,
+        reviews: 274,
+        bg: "from-stone-100 to-orange-50",
+        tag: "Decor Pick",
+        desc: "Modern Nordic-style ceramic face vase for pampas grass, dried florals, or fresh bouquets.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <ellipse cx="60" cy="100" rx="24" ry="5" fill="#000" opacity="0.08"/>
+          <path d="M44 26h32v14c12 10 14 26 8 44-4 10-12 16-24 16s-20-6-24-16c-6-18-4-34 8-44V26z" fill="#FAF5F0" stroke="#A8A29E" stroke-width="2"/>
+          <path d="M46 58q4-4 8 0M66 58q4-4 8 0" stroke="#57534E" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M60 58l-3 14h6" stroke="#57534E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54 80q6 4 12 0" stroke="#B91C1C" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 11,
+        name: "Floral Ceramic Jug / Pitcher",
+        category: "Storage & Jugs",
+        price: 649,
+        mrp: 1099,
+        rating: 4.7,
+        reviews: 118,
+        bg: "from-blue-50 to-indigo-100",
+        tag: "Handcrafted",
+        desc: "1.2L glazed ceramic pitcher with delicate floral motifs, easy-pour spout, and ergonomic handle.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <ellipse cx="58" cy="100" rx="28" ry="6" fill="#000" opacity="0.08"/>
+          <path d="M74 44h10c10 0 14 8 12 18s-8 14-18 14" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M36 28h40l-4 18c10 12 12 30 4 46-4 6-10 8-18 8s-14-2-18-8c-8-16-6-34 4-46L36 28z" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+          <circle cx="56" cy="68" r="5" fill="#F43F5E"/>
+          <circle cx="48" cy="62" r="3" fill="#2563EB"/>
+          <circle cx="64" cy="62" r="3" fill="#2563EB"/>
+        </svg>`
+      },
+      {
+        id: 12,
+        name: "Ribbed Ceramic Storage Canisters (Set of 3)",
+        category: "Storage & Jugs",
+        price: 949,
+        mrp: 1499,
+        rating: 4.9,
+        reviews: 231,
+        bg: "from-orange-50 to-stone-200",
+        tag: "Kitchen Essential",
+        desc: "Airtight wooden-lid ribbed ceramic jars ideal for tea, coffee, sugar, spices, and dry snacks.",
+        svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+          <ellipse cx="60" cy="96" rx="46" ry="6" fill="#000" opacity="0.08"/>
+          <rect x="14" y="42" width="28" height="50" rx="5" fill="#FFF" stroke="#78716C" stroke-width="1.5"/>
+          <rect x="12" y="36" width="32" height="7" rx="2" fill="#92400E"/>
+          <rect x="46" y="30" width="28" height="62" rx="5" fill="#FFF" stroke="#78716C" stroke-width="1.5"/>
+          <rect x="44" y="24" width="32" height="7" rx="2" fill="#92400E"/>
+          <rect x="78" y="48" width="28" height="44" rx="5" fill="#FFF" stroke="#78716C" stroke-width="1.5"/>
+          <rect x="76" y="42" width="32" height="7" rx="2" fill="#92400E"/>
+        </svg>`
+      }
+    ];
+
+    const CATEGORIES = ["All", "Mugs & Cups", "Bathroom Sets", "Bowls & Vases", "Storage & Jugs", "6-Pc Gift Sets"];
+
+    const COUPONS = [
+      { code: "SHUHASTI10", desc: "10% off above ₹499", min: 499, type: "percent", val: 10 },
+      { code: "BULK20", desc: "20% off above ₹2,999", min: 2999, type: "percent", val: 20 },
+      { code: "WELCOME100", desc: "₹100 flat off above ₹699", min: 699, type: "flat", val: 100 },
+      { code: "FESTIVE15", desc: "15% off Bath & 6-Pc Sets", min: 0, type: "category", val: 15, cats: ["Bathroom Sets", "6-Pc Gift Sets"] }
+    ];
+
+    const DEMO_ORDERS = [
+      {
+        id: "SC-2026-1042",
+        date: "24 Dec 2026",
+        estDelivery: "29 Dec 2026",
+        courier: "Delhivery",
+        awb: "DLV88412904",
+        trackUrl: "https://www.delhivery.com/track/package/DLV88412904",
+        customer: "Ananya Sharma, Noida",
+        payment: "UPI (Google Pay)",
+        total: 1598,
+        statusStep: 3, // 0..4
+        items: ["Striped Ceramic Bathroom Set x 1", "Handcrafted Ceramic Coconut Shape Mug x 1"]
+      },
+      {
+        id: "SC-2026-1088",
+        date: "26 Dec 2026",
+        estDelivery: "31 Dec 2026",
+        courier: "Blue Dart",
+        awb: "BD77201955",
+        trackUrl: "https://www.bluedart.com/tracking",
+        customer: "Rohan Verma, Jaipur",
+        payment: "Cash on Delivery",
+        total: 1398,
+        statusStep: 2,
+        items: ["6-Piece Designer Ceramic Cup Set x 2"]
+      }
+    ];
+
+    const TIMELINE_STEPS = [
+      { title: "Order Placed", desc: "Received & verified at Shuhasti Ceramics", icon: "fa-clipboard-check" },
+      { title: "Packed", desc: "Bubble-wrapped at Khurja facility", icon: "fa-box-open" },
+      { title: "Logistics Assigned", desc: "Courier / transport booked & AWB/LR generated", icon: "fa-truck-ramp-box" },
+      { title: "In Transit", desc: "Dispatched & on the way to your city", icon: "fa-truck-fast" },
+      { title: "Delivered", desc: "Successfully delivered to customer", icon: "fa-house-circle-check" }
+    ];
+
+    // ==================== STATE ====================
+    let activeCategory = "All";
+    let searchQuery = "";
+    let cart = JSON.parse(localStorage.getItem("sc_cart") || "[]");
+    let wishlist = JSON.parse(localStorage.getItem("sc_wishlist") || "[]");
+    let appliedCoupon = null;
+    let savedOrders = JSON.parse(localStorage.getItem("sc_orders") || "null") || DEMO_ORDERS;
+    let currentSlide = 0;
+    let bulkTargetPhone = "86301393939";
+    let selectedPaymentMethod = "upi";
+    let currentUser = JSON.parse(localStorage.getItem("sc_current_user") || "null");
+
+    // ==================== CUSTOMER AUTHENTICATION (Firebase Auth + localStorage Fallback) ====================
+    function getLocalUsers() {
+      return JSON.parse(localStorage.getItem("sc_users") || "[]");
+    }
+
+    function saveLocalUsers(users) {
+      localStorage.setItem("sc_users", JSON.stringify(users));
+    }
+
+    function setLoggedInUser(user) {
+      currentUser = user;
+      if (user) localStorage.setItem("sc_current_user", JSON.stringify(user));
+      else localStorage.removeItem("sc_current_user");
+      updateAuthUI();
+      autofillCustomerFields();
+    }
+
+    function updateAuthUI() {
+      const loginBtn = document.getElementById("authLoginBtn");
+      const userWrapper = document.getElementById("authUserWrapper");
+      if (!loginBtn || !userWrapper) return;
+      if (currentUser) {
+        loginBtn.classList.add("hidden");
+        userWrapper.classList.remove("hidden");
+        const initial = (currentUser.name || currentUser.email || "U").trim().charAt(0).toUpperCase();
+        document.getElementById("authUserAvatar").textContent = initial;
+        document.getElementById("authUserName").textContent = currentUser.name.split(" ")[0];
+        document.getElementById("dropdownUserName").textContent = currentUser.name;
+        document.getElementById("dropdownUserEmail").textContent = currentUser.email;
+        document.getElementById("dropdownAccountBadge").textContent = currentUser.accountType || "Retail Buyer";
+      } else {
+        loginBtn.classList.remove("hidden");
+        userWrapper.classList.add("hidden");
+        document.getElementById("accountDropdown")?.classList.add("hidden");
+      }
+    }
+
+    function autofillCustomerFields() {
+      if (!currentUser) return;
+      const bulkPhoneEl = document.getElementById("bulkPhone");
+      if (bulkPhoneEl && !bulkPhoneEl.value) bulkPhoneEl.value = currentUser.phone || "";
+      const custNameEl = document.getElementById("custName");
+      if (custNameEl) custNameEl.value = currentUser.name || custNameEl.value;
+      const custPhoneEl = document.getElementById("custPhone");
+      if (custPhoneEl) custPhoneEl.value = currentUser.phone || custPhoneEl.value;
+    }
+
+    function openAuthModal(tab = "login") {
+      switchAuthTab(tab);
+      document.getElementById("authModal").classList.remove("hidden");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.add("hidden");
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === "login";
+      document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
+      document.getElementById("signupForm").classList.toggle("hidden", isLogin);
+      const tLogin = document.getElementById("authTabLogin");
+      const tSignup = document.getElementById("authTabSignup");
+      if (isLogin) {
+        tLogin.className = "py-2 rounded-xl text-xs font-extrabold bg-brand-700 text-gold-300 shadow-sm transition";
+        tSignup.className = "py-2 rounded-xl text-xs font-bold text-brand-700 hover:bg-white/60 transition";
+      } else {
+        tSignup.className = "py-2 rounded-xl text-xs font-extrabold bg-brand-700 text-gold-300 shadow-sm transition";
+        tLogin.className = "py-2 rounded-xl text-xs font-bold text-brand-700 hover:bg-white/60 transition";
+      }
+    }
+
+    function toggleAccountDropdown() {
+      document.getElementById("accountDropdown").classList.toggle("hidden");
+    }
+
+    function openProfileModal() {
+      if (!currentUser) return openAuthModal("login");
+      document.getElementById("profileModalContent").innerHTML = `
+        <div class="flex items-center gap-3 pb-3 border-b border-gray-100">
+          <div class="w-12 h-12 rounded-full bg-brand-700 text-gold-300 flex items-center justify-center text-lg font-extrabold">${(currentUser.name || 'U').charAt(0).toUpperCase()}</div>
+          <div class="min-w-0">
+            <div class="font-extrabold text-brand-700 text-sm truncate">${currentUser.name}</div>
+            <div class="text-xs text-gray-500 truncate">${currentUser.email}</div>
+            <span class="inline-block mt-1 text-[10px] font-bold bg-brand-50 text-brand-700 border border-gold-500/40 px-2 py-0.5 rounded-full">${currentUser.accountType || 'Retail Buyer'}</span>
+          </div>
+        </div>
+        <div class="text-xs space-y-2 text-gray-700">
+          <div class="flex justify-between"><span class="text-gray-500">Mobile:</span><span class="font-bold">${currentUser.phone || 'Not provided'}</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">First-Order Coupon:</span><button onclick="copyCoupon('WELCOME100')" class="font-extrabold text-emerald-700 underline">WELCOME100</button></div>
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button onclick="closeProfileModal(); switchTab('track')" class="flex-1 bg-brand-700 text-gold-300 font-bold text-xs py-2.5 rounded-xl">View My Orders</button>
+          <button onclick="closeProfileModal(); logoutUser()" class="px-4 bg-red-50 text-red-600 font-bold text-xs py-2.5 rounded-xl">Logout</button>
+        </div>
+      `;
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.add("hidden");
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      if (window._scFirebaseAuth && window._scFirebaseSignIn) {
+        try {
+          const cred = await window._scFirebaseSignIn(window._scFirebaseAuth, email, password);
+          const u = cred.user;
+          setLoggedInUser({
+            uid: u.uid,
+            name: u.displayName || email.split("@")[0],
+            email: u.email,
+            phone: u.phoneNumber || "",
+            accountType: "Retail Buyer"
+          });
+          closeAuthModal();
+          showToast(`Welcome back, ${currentUser.name}!`, "success");
+          return;
+        } catch (err) {
+          return showToast(err.message || "Invalid email or password", "error");
+        }
+      }
+
+      // Graceful localStorage fallback for local/offline preview
+      const users = getLocalUsers();
+      const match = users.find(u => u.email === email && u.password === password);
+      if (!match) {
+        return showToast("Account not found or wrong password. Try Create Account!", "error");
+      }
+      setLoggedInUser({
+        uid: match.uid,
+        name: match.name,
+        email: match.email,
+        phone: match.phone,
+        accountType: match.accountType
+      });
+      closeAuthModal();
+      showToast(`Welcome back, ${match.name}!`, "success");
+    }
+
+    async function handleSignupSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const phone = document.getElementById("signupPhone").value.trim();
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const password = document.getElementById("signupPassword").value;
+      const accountType = document.querySelector('input[name="accountType"]:checked')?.value || "Retail Buyer";
+
+      if (window._scFirebaseAuth && window._scFirebaseSignUp) {
+        try {
+          const cred = await window._scFirebaseSignUp(window._scFirebaseAuth, email, password);
+          if (window._scFirebaseUpdateProfile) {
+            await window._scFirebaseUpdateProfile(cred.user, { displayName: name });
+          }
+          setLoggedInUser({ uid: cred.user.uid, name, email, phone, accountType });
+          closeAuthModal();
+          showToast(`Welcome ${name}! Use code WELCOME100 for ₹100 off.`, "success");
+          return;
+        } catch (err) {
+          return showToast(err.message || "Could not create account", "error");
+        }
+      }
+
+      // Graceful localStorage fallback
+      const users = getLocalUsers();
+      if (users.some(u => u.email === email)) {
+        return showToast("An account with this email already exists. Please login.", "error");
+      }
+      const newUser = {
+        uid: "local_" + Date.now(),
+        name,
+        email,
+        phone,
+        password,
+        accountType
+      };
+      users.push(newUser);
+      saveLocalUsers(users);
+      setLoggedInUser({ uid: newUser.uid, name, email, phone, accountType });
+      closeAuthModal();
+      showToast(`Welcome ${name}! Use code WELCOME100 for ₹100 off your first order.`, "success");
+    }
+
+    async function handleForgotPassword() {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      if (!email) return showToast("Enter your email address first to reset password.", "error");
+      if (window._scFirebaseAuth && window._scFirebaseReset) {
+        try {
+          await window._scFirebaseReset(window._scFirebaseAuth, email);
+          return showToast(`Password reset link sent to ${email}`, "success");
+        } catch (err) {
+          return showToast(err.message || "Failed to send reset email", "error");
+        }
+      }
+      showToast(`Password reset instructions sent to ${email} (demo mode).`, "success");
+    }
+
+    async function logoutUser() {
+      if (window._scFirebaseAuth && window._scFirebaseSignOut) {
+        try { await window._scFirebaseSignOut(window._scFirebaseAuth); } catch (e) {}
+      }
+      setLoggedInUser(null);
+      showToast("You have been logged out.");
+    }
+
+    // ==================== HELPERS ====================
+    function saveState() {
+      localStorage.setItem("sc_cart", JSON.stringify(cart));
+      localStorage.setItem("sc_wishlist", JSON.stringify(wishlist));
+      localStorage.setItem("sc_orders", JSON.stringify(savedOrders));
+      updateBadges();
+    }
+
+    function showToast(msg, type = "dark") {
+      const t = document.getElementById("toast");
+      t.className = `fixed top-20 left-1/2 -translate-x-1/2 z-[70] text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 animate-fadeIn ${type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-red-600' : 'bg-gray-900'}`;
+      t.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i><span>${msg}</span>`;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    function getUnitPrice(basePrice, qty) {
+      if (qty >= 100) return Math.round(basePrice * 0.65);
+      if (qty >= 48) return Math.round(basePrice * 0.75);
+      if (qty >= 12) return Math.round(basePrice * 0.85);
+      return basePrice;
+    }
+
+    function getTierLabel(qty) {
+      if (qty >= 100) return "35% Bulk Discount (100+ pcs)";
+      if (qty >= 48) return "25% Bulk Discount (48+ pcs)";
+      if (qty >= 12) return "15% Bulk Discount (12+ pcs)";
+      return "Standard Retail Price";
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      ['home', 'bulk', 'track'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
+      });
+      document.getElementById('categoryChipsBar').classList.toggle('hidden', tab !== 'home');
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('text-brand-700', isActive);
+        btn.classList.toggle('font-bold', isActive);
+        btn.classList.toggle('text-gray-500', !isActive);
+      });
+      if (tab === 'track') renderRecentOrders();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToProducts() {
+      switchTab('home');
+      document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToCategories() {
+      switchTab('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== HERO CAROUSEL ====================
+    function goToSlide(idx) {
+      currentSlide = idx;
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('#heroDots button');
+      slides.forEach((s, i) => {
+        s.classList.toggle('opacity-100', i === idx);
+        s.classList.toggle('opacity-0', i !== idx);
+        s.classList.toggle('pointer-events-none', i !== idx);
+      });
+      dots.forEach((d, i) => {
+        d.className = i === idx ? 'w-5 h-1.5 rounded-full bg-white transition-all' : 'w-2 h-1.5 rounded-full bg-white/50 transition-all';
+      });
+    }
+    setInterval(() => goToSlide((currentSlide + 1) % 3), 4500);
+
+    // ==================== CATEGORIES & COUPONS ====================
+    function renderCategoryChips() {
+      const container = document.getElementById("categoryChips");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button onclick="selectCategory('${cat}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition ${active ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-white text-gray-700 border-gray-300 hover:border-brand-500 hover:text-brand-700'}">${cat}</button>`;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      switchTab('home');
+      renderCategoryChips();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('desktopSearch').value = val;
+      document.getElementById('mobileSearch').value = val;
+      if (document.getElementById('view-home').classList.contains('hidden')) switchTab('home');
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      searchQuery = "";
+      document.getElementById('desktopSearch').value = "";
+      document.getElementById('mobileSearch').value = "";
+      renderCategoryChips();
+      renderProducts();
+    }
+
+    function renderCouponStrip() {
+      document.getElementById("couponStrip").innerHTML = COUPONS.map(c => `
+        <button onclick="copyCoupon('${c.code}')" class="shrink-0 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl px-3 py-2 text-left transition">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-xs text-emerald-800 tracking-wide">${c.code}</span>
+            <i class="fa-regular fa-copy text-[10px] text-emerald-600"></i>
+          </div>
+          <div class="text-[10px] text-emerald-700 mt-0.5">${c.desc}</div>
+        </button>
+      `).join("");
+    }
+
+    function copyCoupon(code) {
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(`Coupon ${code} copied! Apply in Cart.`, "success");
+    }
+
+    // ==================== PRODUCT GRID ====================
+    function renderProducts() {
+      const sortVal = document.getElementById("sortSelect").value;
+      let list = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchSearch = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (sortVal === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sortVal === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (sortVal === "discount") list.sort((a, b) => ((b.mrp - b.price) / b.mrp) - ((a.mrp - a.price) / a.mrp));
+
+      document.getElementById("catalogueHeading").textContent = activeCategory === "All" ? "All Ceramics" : activeCategory;
+      document.getElementById("productCount").textContent = `${list.length} handcrafted product${list.length === 1 ? '' : 's'}`;
+
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map(p => {
+        const disc = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        const liked = wishlist.includes(p.id);
+        return `
+          <div class="product-card bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="relative product-svg-box bg-gradient-to-br ${p.bg} h-40 sm:h-48 flex items-center justify-center cursor-pointer" onclick="openProductModal(${p.id})">
+              <span class="absolute top-2 left-2 bg-white/90 text-brand-700 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">${p.tag}</span>
+              <button onclick="event.stopPropagation(); toggleWishlist(${p.id})" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 shadow-sm flex items-center justify-center hover:scale-110 transition" aria-label="Save to wishlist">
+                <i class="fa-${liked ? 'solid text-brand-600' : 'regular text-gray-500'} fa-heart text-sm"></i>
+              </button>
+              ${p.svg}
+            </div>
+            <div class="p-3 flex-1 flex flex-col">
+              <div class="text-[10px] font-semibold text-gray-400 uppercase tracking-wide">${p.category}</div>
+              <h3 onclick="openProductModal(${p.id})" class="text-xs sm:text-sm font-semibold text-gray-800 line-clamp-2 mt-0.5 cursor-pointer hover:text-brand-700 leading-snug">${p.name}</h3>
+              <div class="flex items-baseline gap-1.5 mt-2">
+                <span class="text-base sm:text-lg font-extrabold text-gray-900">₹${p.price}</span>
+                <span class="text-[11px] text-gray-400 line-through">₹${p.mrp}</span>
+                <span class="text-[11px] font-bold text-emerald-600">${disc}% off</span>
+              </div>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="inline-flex items-center gap-1 bg-emerald-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">${p.rating} <i class="fa-solid fa-star text-[8px]"></i></span>
+                <span class="text-[10px] text-gray-500">${p.reviews} reviews</span>
+              </div>
+              <div class="mt-1.5 flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
+                <i class="fa-solid fa-truck-fast"></i> Free Delivery
+              </div>
+              <div class="mt-3 pt-2 border-t border-gray-100 flex gap-1.5 mt-auto">
+                <button onclick="addToCart(${p.id}, 1)" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white text-[11px] sm:text-xs font-bold py-2 rounded-xl transition">Add to Cart</button>
+                <button onclick="openProductModal(${p.id})" class="px-2.5 bg-brand-50 hover:bg-brand-100 text-brand-700 text-[11px] font-bold rounded-xl transition" title="Bulk Rates">Bulk</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== PRODUCT DETAIL MODAL ====================
+    function openProductModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const disc = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      const waText = encodeURIComponent(`Hello Shuhasti Ceramics! I want to order: ${p.name} (₹${p.price}).`);
+      document.getElementById("productModalContent").innerHTML = `
+        <div class="relative bg-gradient-to-br ${p.bg} p-6 flex items-center justify-center">
+          <button onclick="closeProductModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white shadow flex items-center justify-center text-gray-700"><i class="fa-solid fa-xmark"></i></button>
+          <div class="scale-125 py-3">${p.svg}</div>
+        </div>
+        <div class="p-5 space-y-4">
+          <div>
+            <span class="text-[11px] font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full">${p.category}</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-2">${p.name}</h2>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">${p.desc}</p>
+            <div class="flex items-baseline gap-2 mt-3">
+              <span class="text-2xl font-extrabold text-gray-900">₹${p.price}</span>
+              <span class="text-sm text-gray-400 line-through">₹${p.mrp}</span>
+              <span class="text-sm font-bold text-emerald-600">${disc}% OFF</span>
+            </div>
+          </div>
+
+          <!-- Bulk Tier Table -->
+          <div class="bg-gray-50 rounded-xl p-3.5 border border-gray-200">
+            <div class="text-xs font-extrabold text-gray-800 mb-2"><i class="fa-solid fa-boxes-stacked text-brand-600 mr-1.5"></i>Single vs Bulk Wholesale Pricing</div>
+            <div class="grid grid-cols-4 gap-1.5 text-center text-[11px]">
+              <div class="bg-white rounded-lg p-2 border border-gray-200"><div class="font-bold">1 pc</div><div class="text-brand-700 font-extrabold">₹${p.price}</div></div>
+              <div class="bg-white rounded-lg p-2 border border-emerald-200"><div class="font-bold">12+ pcs</div><div class="text-emerald-700 font-extrabold">₹${Math.round(p.price*0.85)}</div><div class="text-[9px] text-emerald-600">15% off</div></div>
+              <div class="bg-white rounded-lg p-2 border border-emerald-200"><div class="font-bold">48+ pcs</div><div class="text-emerald-700 font-extrabold">₹${Math.round(p.price*0.75)}</div><div class="text-[9px] text-emerald-600">25% off</div></div>
+              <div class="bg-white rounded-lg p-2 border border-emerald-300"><div class="font-bold">100+ pcs</div><div class="text-emerald-700 font-extrabold">₹${Math.round(p.price*0.65)}</div><div class="text-[9px] text-emerald-600">35% off</div></div>
+            </div>
+          </div>
+
+          <!-- Quantity Selector -->
+          <div class="flex items-center justify-between bg-brand-50 rounded-xl p-3">
+            <span class="text-xs font-bold text-gray-800">Select Quantity</span>
+            <div class="flex items-center gap-2">
+              <button onclick="changeModalQty(-1, ${p.price})" class="w-8 h-8 rounded-lg bg-white border border-gray-300 font-bold">-</button>
+              <input id="modalQtyInput" type="number" min="1" value="1" oninput="updateModalQtyPrice(${p.price})" class="w-14 text-center font-extrabold text-sm rounded-lg border border-gray-300 py-1 bg-white" />
+              <button onclick="changeModalQty(1, ${p.price})" class="w-8 h-8 rounded-lg bg-white border border-gray-300 font-bold">+</button>
+            </div>
+            <div class="text-right">
+              <div id="modalTotalPrice" class="text-base font-extrabold text-brand-700">₹${p.price}</div>
+              <div id="modalTierText" class="text-[10px] text-gray-600">Retail Price</div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <button onclick="addToCartFromModal(${p.id})" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-cart-plus"></i> Add to Cart
+            </button>
+            <a href="https://wa.me/9186301393939?text=${waText}" target="_blank" rel="noopener" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Order on WhatsApp
+            </a>
+          </div>
+        </div>
+      `;
+      document.getElementById("productModal").classList.remove("hidden");
+    }
+
+    function changeModalQty(delta, basePrice) {
+      const inp = document.getElementById("modalQtyInput");
+      inp.value = Math.max(1, parseInt(inp.value || 1) + delta);
+      updateModalQtyPrice(basePrice);
+    }
+
+    function updateModalQtyPrice(basePrice) {
+      const qty = Math.max(1, parseInt(document.getElementById("modalQtyInput").value || 1));
+      const unit = getUnitPrice(basePrice, qty);
+      document.getElementById("modalTotalPrice").textContent = `₹${(unit * qty).toLocaleString('en-IN')}`;
+      document.getElementById("modalTierText").textContent = getTierLabel(qty);
+    }
+
+    function addToCartFromModal(id) {
+      const qty = Math.max(1, parseInt(document.getElementById("modalQtyInput").value || 1));
+      addToCart(id, qty);
+      closeProductModal();
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.add("hidden");
+    }
+
+    // ==================== WISHLIST ====================
+    function toggleWishlist(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(x => x !== id);
+        showToast("Removed from wishlist");
+      } else {
+        wishlist.push(id);
+        showToast("Saved to wishlist!", "success");
+      }
+      saveState();
+      renderProducts();
+    }
+
+    function openWishlistModal() {
+      const content = document.getElementById("wishlistContent");
+      const items = PRODUCTS.filter(p => wishlist.includes(p.id));
+      if (!items.length) {
+        content.innerHTML = `<div class="text-center py-8 text-gray-500 text-sm">Your wishlist is empty. Tap the heart icon on any ceramic piece!</div>`;
+      } else {
+        content.innerHTML = items.map(p => `
+          <div class="flex items-center gap-3 p-2.5 bg-gray-50 rounded-xl border border-gray-200">
+            <div class="w-16 h-16 rounded-lg bg-gradient-to-br ${p.bg} flex items-center justify-center shrink-0">${p.svg}</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-gray-800 truncate">${p.name}</div>
+              <div class="text-sm font-extrabold text-brand-700">₹${p.price}</div>
+            </div>
+            <button onclick="addToCart(${p.id}, 1); closeWishlistModal()" class="bg-brand-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">Add</button>
+          </div>
+        `).join("");
+      }
+      document.getElementById("wishlistModal").classList.remove("hidden");
+    }
+
+    function closeWishlistModal() {
+      document.getElementById("wishlistModal").classList.add("hidden");
+    }
+
+    // ==================== CART & COUPON ENGINE ====================
+    function addToCart(id, qty = 1) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += qty;
+      else cart.push({ id, qty });
+      saveState();
+      showToast("Added to Cart!", "success");
+    }
+
+    function updateCartQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveState();
+      renderCartDrawer();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      saveState();
+      renderCartDrawer();
+    }
+
+    function updateBadges() {
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartBadge").textContent = totalItems;
+      document.getElementById("mobileCartBadge").textContent = totalItems;
+      const wb = document.getElementById("wishlistBadge");
+      wb.textContent = wishlist.length;
+      wb.classList.toggle("hidden", wishlist.length === 0);
+    }
+
+    function getCartTotals() {
+      let subtotal = 0;
+      let eligibleCatSubtotal = 0;
+      cart.forEach(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        if (!p) return;
+        const unit = getUnitPrice(p.price, item.qty);
+        const line = unit * item.qty;
+        subtotal += line;
+        if (["Bathroom Sets", "6-Pc Gift Sets"].includes(p.category)) eligibleCatSubtotal += line;
+      });
+      let discount = 0;
+      if (appliedCoupon) {
+        const c = COUPONS.find(x => x.code === appliedCoupon);
+        if (c) {
+          if (c.type === "percent" && subtotal >= c.min) discount = Math.round(subtotal * (c.val / 100));
+          if (c.type === "flat" && subtotal >= c.min) discount = c.val;
+          if (c.type === "category" && eligibleCatSubtotal > 0) discount = Math.round(eligibleCatSubtotal * (c.val / 100));
+        }
+      }
+      const delivery = subtotal >= 499 || subtotal === 0 ? 0 : 69;
+      const total = Math.max(0, subtotal - discount + delivery);
+      return { subtotal, discount, delivery, total };
+    }
+
+    function applyCoupon(codeInput) {
+      const code = (codeInput || document.getElementById("couponInput")?.value || "").trim().toUpperCase();
+      const c = COUPONS.find(x => x.code === code);
+      const { subtotal } = getCartTotals();
+      if (!c) return showToast("Invalid coupon code", "error");
+      if (subtotal < c.min) return showToast(`Minimum order ₹${c.min} required for ${code}`, "error");
+      if (c.type === "category") {
+        const hasCat = cart.some(i => {
+          const p = PRODUCTS.find(x => x.id === i.id);
+          return p && c.cats.includes(p.category);
+        });
+        if (!hasCat) return showToast("Add Bathroom Set or 6-Pc Cup Set to use FESTIVE15", "error");
+      }
+      appliedCoupon = code;
+      showToast(`Coupon ${code} applied!`, "success");
+      renderCartDrawer();
+    }
+
+    function removeCoupon() {
+      appliedCoupon = null;
+      renderCartDrawer();
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById("cartDrawer").classList.remove("hidden");
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cartDrawer").classList.add("hidden");
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById("cartDrawerBody");
+      const footer = document.getElementById("cartDrawerFooter");
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartDrawerCount").textContent = `(${totalQty} item${totalQty === 1 ? '' : 's'})`;
+
+      if (!cart.length) {
+        body.innerHTML = `<div class="text-center py-16">
+          <i class="fa-solid fa-cart-shopping text-5xl text-gray-300 mb-3"></i>
+          <h3 class="font-bold text-gray-700">Your cart is empty</h3>
+          <p class="text-xs text-gray-500 mt-1">Explore handcrafted ceramics from Khurja.</p>
+          <button onclick="closeCartDrawer()" class="mt-4 bg-brand-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl">Start Shopping</button>
+        </div>`;
+        footer.innerHTML = "";
+        return;
+      }
+
+      const { subtotal, discount, delivery, total } = getCartTotals();
+
+      body.innerHTML = `
+        <div class="space-y-3">
+          ${cart.map(item => {
+            const p = PRODUCTS.find(x => x.id === item.id);
+            const unit = getUnitPrice(p.price, item.qty);
+            return `
+              <div class="bg-white rounded-xl p-3 border border-gray-200 flex gap-3">
+                <div class="w-16 h-16 rounded-lg bg-gradient-to-br ${p.bg} flex items-center justify-center shrink-0">${p.svg}</div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-bold text-gray-800 line-clamp-1">${p.name}</div>
+                  <div class="text-[10px] text-emerald-600 font-semibold">${item.qty >= 12 ? getTierLabel(item.qty) : 'Retail Price'}</div>
+                  <div class="flex items-center justify-between mt-2">
+                    <span class="font-extrabold text-sm text-gray-900">₹${(unit * item.qty).toLocaleString('en-IN')}</span>
+                    <div class="flex items-center gap-2">
+                      <button onclick="updateCartQty(${p.id}, -1)" class="w-6 h-6 rounded bg-gray-100 font-bold text-xs">-</button>
+                      <span class="text-xs font-bold w-6 text-center">${item.qty}</span>
+                      <button onclick="updateCartQty(${p.id}, 1)" class="w-6 h-6 rounded bg-gray-100 font-bold text-xs">+</button>
+                      <button onclick="removeFromCart(${p.id})" class="text-gray-400 hover:text-red-500 ml-1"><i class="fa-solid fa-trash text-xs"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <!-- Coupons Box -->
+        <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-2.5">
+          <div class="text-xs font-extrabold text-gray-800"><i class="fa-solid fa-ticket text-emerald-600 mr-1.5"></i>Apply Coupon Code</div>
+          <div class="flex gap-2">
+            <input id="couponInput" type="text" placeholder="Enter code (e.g. SHUHASTI10)" value="${appliedCoupon || ''}"
+              class="flex-1 text-xs uppercase font-bold border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <button onclick="applyCoupon()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 rounded-lg">Apply</button>
+          </div>
+          ${appliedCoupon ? `<div class="flex items-center justify-between bg-emerald-50 text-emerald-800 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
+            <span><i class="fa-solid fa-circle-check mr-1"></i>${appliedCoupon} applied (-₹${discount})</span>
+            <button onclick="removeCoupon()" class="text-red-600 underline">Remove</button>
+          </div>` : ''}
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${COUPONS.map(c => `<button onclick="applyCoupon('${c.code}')" class="text-[10px] font-bold px-2 py-1 rounded bg-gray-100 hover:bg-emerald-50 text-gray-700 hover:text-emerald-700 border border-gray-200">${c.code}</button>`).join("")}
+          </div>
+        </div>
+
+        <!-- Delivery Address Form -->
+        <div class="bg-white rounded-xl p-3.5 border border-gray-200 space-y-2.5">
+          <div class="text-xs font-extrabold text-gray-800"><i class="fa-solid fa-location-dot text-brand-600 mr-1.5"></i>Delivery Address</div>
+          <input id="custName" type="text" placeholder="Full Name" value="${currentUser?.name || 'Priya Singh'}" class="w-full text-xs border border-gray-300 rounded-lg px-3 py-2" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="custPhone" type="tel" placeholder="Phone Number" value="${currentUser?.phone || '+91 9876543210'}" class="w-full text-xs border border-gray-300 rounded-lg px-3 py-2" />
+            <input id="custPin" type="text" placeholder="Pincode" value="203131" class="w-full text-xs border border-gray-300 rounded-lg px-3 py-2" />
+          </div>
+          <input id="custCity" type="text" placeholder="City, State" value="Khurja, Uttar Pradesh" class="w-full text-xs border border-gray-300 rounded-lg px-3 py-2" />
+          <textarea id="custAddr" rows="2" placeholder="Full House / Street Address" class="w-full text-xs border border-gray-300 rounded-lg px-3 py-2">GT Road, Near Ceramic Market</textarea>
+        </div>
+
+        <!-- No Return Policy Notice -->
+        <div class="bg-amber-50 border border-gold-500/60 rounded-xl p-3 text-[11px] text-brand-800 leading-relaxed">
+          <strong class="text-brand-900"><i class="fa-solid fa-triangle-exclamation text-gold-600 mr-1"></i>Strict No Return Policy:</strong>
+          Due to the fragile handcrafted nature of ceramic items, all orders (retail &amp; bulk) are non-returnable and non-refundable once delivered. For transit damage claims, share an unboxing video within 24 hours on WhatsApp (<strong>+91 86301393939</strong> / <strong>+91 9528500577</strong>).
+        </div>
+
+        <!-- Bill Summary -->
+        <div class="bg-white rounded-xl p-3.5 border border-gray-200 text-xs space-y-1.5">
+          <div class="flex justify-between text-gray-600"><span>Subtotal</span><span>₹${subtotal.toLocaleString('en-IN')}</span></div>
+          <div class="flex justify-between text-emerald-600 font-semibold"><span>Coupon Discount</span><span>-₹${discount.toLocaleString('en-IN')}</span></div>
+          <div class="flex justify-between text-gray-600"><span>Delivery</span><span class="${delivery === 0 ? 'text-emerald-600 font-bold' : ''}">${delivery === 0 ? 'FREE' : '₹' + delivery}</span></div>
+          <div class="border-t border-gray-100 pt-2 flex justify-between font-extrabold text-sm text-gray-900"><span>Grand Total</span><span>₹${total.toLocaleString('en-IN')}</span></div>
+        </div>
+      `;
+
+      footer.innerHTML = `
+        <button onclick="openPaymentGateway()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
+          Proceed to Pay ₹${total.toLocaleString('en-IN')} <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      `;
+    }
+
+    // ==================== SIMULATED PAYMENT GATEWAY ====================
+    function openPaymentGateway() {
+      const { total } = getCartTotals();
+      document.getElementById("payModalAmount").textContent = `₹${total.toLocaleString('en-IN')}`;
+      renderPaymentOptions();
+      document.getElementById("paymentModal").classList.remove("hidden");
+    }
+
+    function closePaymentModal() {
+      document.getElementById("paymentModal").classList.add("hidden");
+    }
+
+    function selectPayMethod(m) {
+      selectedPaymentMethod = m;
+      renderPaymentOptions();
+    }
+
+    function renderPaymentOptions() {
+      const { total } = getCartTotals();
+      const methods = [
+        { id: "upi", label: "UPI (GPay, PhonePe, Paytm)", icon: "fa-mobile-screen-button" },
+        { id: "card", label: "Credit / Debit Card", icon: "fa-credit-card" },
+        { id: "netbanking", label: "Net Banking", icon: "fa-building-columns" },
+        { id: "cod", label: "Cash on Delivery (COD)", icon: "fa-money-bill-wave" }
+      ];
+
+      let detailHtml = "";
+      if (selectedPaymentMethod === "upi") {
+        detailHtml = `
+          <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-2.5">
+            <div class="grid grid-cols-3 gap-2 text-[11px] font-bold">
+              <button class="bg-white border border-emerald-400 text-emerald-700 py-2 rounded-lg">GPay</button>
+              <button class="bg-white border border-purple-400 text-purple-700 py-2 rounded-lg">PhonePe</button>
+              <button class="bg-white border border-sky-400 text-sky-700 py-2 rounded-lg">Paytm</button>
+            </div>
+            <input type="text" placeholder="Or enter UPI ID (e.g. name@oksbi)" class="w-full text-xs border border-gray-300 rounded-lg px-3 py-2 bg-white" />
+          </div>`;
+      } else if (selectedPaymentMethod === "card") {
+        detailHtml = `
+          <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-2">
+            <input type="text" placeholder="Card Number (4532 XXXX XXXX 8812)" class="w-full text-xs border border-gray-300 rounded-lg px-3 py-2 bg-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" placeholder="MM/YY" class="w-full text-xs border border-gray-300 rounded-lg px-3 py-2 bg-white" />
+              <input type="password" placeholder="CVV" class="w-full text-xs border border-gray-300 rounded-lg px-3 py-2 bg-white" />
+            </div>
+          </div>`;
+      } else if (selectedPaymentMethod === "netbanking") {
+        detailHtml = `
+          <select class="w-full text-xs border border-gray-300 rounded-xl px-3 py-2.5 bg-gray-50">
+            <option>State Bank of India (SBI)</option>
+            <option>HDFC Bank</option>
+            <option>ICICI Bank</option>
+            <option>Axis Bank</option>
+            <option>Punjab National Bank</option>
+          </select>`;
+      } else {
+        detailHtml = `<div class="bg-emerald-50 text-emerald-800 text-xs p-3 rounded-xl border border-emerald-200">Pay cash directly to our courier executive when your order arrives safely at your doorstep.</div>`;
+      }
+
+      document.getElementById("paymentModalBody").innerHTML = `
+        <div class="space-y-2.5 mb-4">
+          ${methods.map(m => `
+            <button onclick="selectPayMethod('${m.id}')" class="w-full flex items-center justify-between p-3 rounded-xl border transition ${selectedPaymentMethod === m.id ? 'border-brand-600 bg-brand-50 text-brand-800 font-bold' : 'border-gray-200 text-gray-700 hover:bg-gray-50'}">
+              <span class="flex items-center gap-2.5 text-xs sm:text-sm"><i class="fa-solid ${m.icon} w-5 text-center"></i>${m.label}</span>
+              <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center ${selectedPaymentMethod === m.id ? 'border-brand-600' : 'border-gray-300'}">
+                ${selectedPaymentMethod === m.id ? '<span class="w-2 h-2 rounded-full bg-brand-600"></span>' : ''}
+              </span>
+            </button>
+          `).join("")}
+        </div>
+        ${detailHtml}
+        <button onclick="processSimulatedPayment()" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-3 rounded-xl shadow transition">
+          <i class="fa-solid fa-lock mr-1.5"></i>Pay ₹${total.toLocaleString('en-IN')} Securely
+        </button>
+      `;
+    }
+
+    function processSimulatedPayment() {
+      const body = document.getElementById("paymentModalBody");
+      body.innerHTML = `
+        <div class="py-12 text-center space-y-3">
+          <div class="w-12 h-12 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin mx-auto"></div>
+          <div class="font-bold text-gray-800 text-sm">Processing Payment...</div>
+          <div class="text-xs text-gray-500">Connecting securely to Shuhasti Gateway</div>
+        </div>`;
+
+      setTimeout(() => {
+        const { total } = getCartTotals();
+        const orderId = "SC-2026-" + Math.floor(1000 + Math.random() * 9000);
+        const custName = document.getElementById("custName")?.value || "Valued Customer";
+        const custCity = document.getElementById("custCity")?.value || "India";
+        const newOrder = {
+          id: orderId,
+          date: "27 Dec 2026",
+          estDelivery: "02 Jan 2027",
+          courier: "Delhivery Surface",
+          awb: "SC" + Math.floor(10000000 + Math.random() * 90000000),
+          customer: `${custName}, ${custCity}`,
+          payment: selectedPaymentMethod.toUpperCase(),
+          total,
+          statusStep: 0,
+          items: cart.map(i => {
+            const p = PRODUCTS.find(x => x.id === i.id);
+            return `${p.name} x ${i.qty}`;
+          })
+        };
+        savedOrders.unshift(newOrder);
+        cart = [];
+        appliedCoupon = null;
+        saveState();
+
+        body.innerHTML = `
+          <div class="py-6 text-center space-y-3">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900">Order Confirmed!</h3>
+            <p class="text-xs text-gray-600">Your Order ID is <span class="font-extrabold text-brand-700 bg-brand-50 px-2 py-0.5 rounded">${orderId}</span></p>
+            <p class="text-[11px] text-gray-500">It has been saved to Order Tracking so you can check dispatch status anytime.</p>
+            <div class="pt-3 flex flex-col gap-2">
+              <button onclick="closePaymentModal(); closeCartDrawer(); switchTab('track'); quickTrack('${orderId}')" class="w-full bg-brand-600 text-white font-bold text-sm py-2.5 rounded-xl">Track Order Now</button>
+              <button onclick="closePaymentModal(); closeCartDrawer(); switchTab('home')" class="w-full bg-gray-100 text-gray-800 font-bold text-sm py-2.5 rounded-xl">Continue Shopping</button>
+            </div>
+          </div>`;
+      }, 1500);
+    }
+
+    // ==================== ORDER TRACKING ====================
+    function trackOrderByInput() {
+      const id = document.getElementById("trackOrderInput").value.trim().toUpperCase();
+      renderTrackingResult(id);
+    }
+
+    function quickTrack(id) {
+      document.getElementById("trackOrderInput").value = id;
+      renderTrackingResult(id);
+    }
+
+    function renderTrackingResult(id) {
+      const container = document.getElementById("trackResultContainer");
+      const order = savedOrders.find(o => o.id.toUpperCase() === id);
+      if (!order) {
+        container.innerHTML = `<div class="bg-red-50 border border-red-200 rounded-2xl p-4 text-center text-sm text-red-700 font-semibold">Order ID "${id}" not found. Try SC-2026-1042 or SC-2026-1088.</div>`;
+        return;
+      }
+
+      const showLogisticsCard = order.statusStep >= 2;
+      const waBiltyMsg = encodeURIComponent(`Hello Shuhasti Ceramics! Please share the LR / Bilty copy for Order ID: ${order.id}${order.awb ? ` (AWB/LR: ${order.awb})` : ''}.`);
+      const logisticsCardHtml = showLogisticsCard ? `
+        <div class="bg-brand-50 rounded-2xl p-4 border border-gold-500/50 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-brand-700 font-extrabold text-sm">
+              <i class="fa-solid fa-truck-fast text-gold-600"></i>Logistics Details
+            </div>
+            <span class="text-[10px] font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full uppercase">ETA: ${order.estDelivery || 'TBD'}</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="bg-white rounded-xl p-2.5 border border-gray-200">
+              <div class="text-[10px] text-gray-500 font-semibold uppercase">Courier / Transport</div>
+              <div class="font-extrabold text-gray-900 mt-0.5">${order.courier || 'Pending Assignment'}</div>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 border border-gray-200 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] text-gray-500 font-semibold uppercase">AWB / LR Number</div>
+                <div class="font-extrabold text-brand-700 mt-0.5 truncate">${order.awb || 'Not Generated'}</div>
+              </div>
+              ${order.awb ? `<button onclick="copyAwb('${order.awb}')" class="shrink-0 bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-[10px] px-2.5 py-1.5 rounded-lg border border-gold-500/40 transition"><i class="fa-regular fa-copy mr-1"></i>Copy</button>` : ''}
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${order.trackUrl ? `<a href="${order.trackUrl}" target="_blank" rel="noopener" class="flex-1 min-w-[160px] bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs py-2.5 px-3 rounded-xl text-center transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-arrow-up-right-from-square text-gold-400"></i>Track Live on Courier Site</a>` : ''}
+            <a href="https://wa.me/9186301393939?text=${waBiltyMsg}" target="_blank" rel="noopener" class="flex-1 min-w-[160px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl text-center transition flex items-center justify-center gap-1.5"><i class="fa-brands fa-whatsapp text-sm"></i>Get LR / Bilty (86301393939)</a>
+            <a href="https://wa.me/919528500577?text=${waBiltyMsg}" target="_blank" rel="noopener" class="flex-1 min-w-[160px] bg-gray-900 hover:bg-black text-white font-bold text-xs py-2.5 px-3 rounded-xl text-center transition flex items-center justify-center gap-1.5"><i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i>Get LR / Bilty (9528500577)</a>
+          </div>
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200 shadow-sm space-y-5 animate-fadeIn">
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-gray-100">
+            <div>
+              <div class="text-xs text-gray-500 font-semibold">ORDER ID</div>
+              <div class="text-lg font-extrabold text-brand-700">${order.id}</div>
+              <div class="text-xs text-gray-500 mt-0.5">Placed on ${order.date} • ${order.payment}</div>
+            </div>
+            <div class="text-left sm:text-right">
+              <div class="text-xs text-emerald-700 font-bold bg-emerald-50 px-2.5 py-1 rounded-full inline-block">Est. Delivery: ${order.estDelivery}</div>
+              <div class="text-[11px] text-gray-500 mt-1">${order.courier || 'Assigning soon'} ${order.awb ? '• AWB: ' + order.awb : ''}</div>
+            </div>
+          </div>
+
+          <!-- Visual 5-Stage Progress Bar -->
+          <div class="overflow-x-auto no-scrollbar pb-1">
+            <div class="flex items-center justify-between min-w-[420px] px-1">
+              ${TIMELINE_STEPS.map((st, idx) => {
+                const done = idx <= order.statusStep;
+                const lineDone = idx < order.statusStep;
+                return `
+                  <div class="flex-1 flex flex-col items-center relative">
+                    ${idx < TIMELINE_STEPS.length - 1 ? `<div class="absolute top-4 left-1/2 w-full h-1 ${lineDone ? 'bg-emerald-500' : 'bg-gray-200'} -z-0"></div>` : ''}
+                    <div class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${done ? 'bg-emerald-600 text-white shadow' : 'bg-gray-100 text-gray-400 border border-gray-200'}">
+                      <i class="fa-solid ${st.icon}"></i>
+                    </div>
+                    <span class="text-[10px] mt-1.5 text-center leading-tight ${done ? 'font-bold text-gray-900' : 'text-gray-400'}">${st.title}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          ${logisticsCardHtml}
+
+          <!-- Detailed Timeline -->
+          <div class="space-y-4">
+            ${TIMELINE_STEPS.map((st, idx) => {
+              const done = idx <= order.statusStep;
+              return `
+                <div class="flex gap-3.5 items-start">
+                  <div class="flex flex-col items-center">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center ${done ? 'bg-emerald-600 text-white shadow' : 'bg-gray-100 text-gray-400'}">
+                      <i class="fa-solid ${st.icon} text-sm"></i>
+                    </div>
+                    ${idx < TIMELINE_STEPS.length - 1 ? `<div class="w-0.5 h-6 ${idx < order.statusStep ? 'bg-emerald-500' : 'bg-gray-200'}"></div>` : ''}
+                  </div>
+                  <div class="pt-1">
+                    <div class="text-sm font-bold ${done ? 'text-gray-900' : 'text-gray-400'}">${st.title}</div>
+                    <div class="text-xs ${done ? 'text-gray-600' : 'text-gray-400'}">${st.desc}</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="bg-gray-50 rounded-xl p-3.5 text-xs space-y-1">
+            <div class="font-bold text-gray-800">Items (${order.items.length}) • Total ₹${order.total.toLocaleString('en-IN')}</div>
+            <div class="text-gray-600">${order.items.join(" • ")}</div>
+            <div class="text-gray-500 pt-1"><i class="fa-solid fa-user mr-1"></i>${order.customer}</div>
+          </div>
+        </div>`;
+    }
+
+    function copyAwb(awb) {
+      const ta = document.createElement("textarea");
+      ta.value = awb;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(`AWB / LR ${awb} copied!`, "success");
+    }
+
+    function toggleAdminLogisticsPanel() {
+      const panel = document.getElementById("adminLogisticsPanel");
+      const opening = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden");
+      if (opening) {
+        refreshAdminOrderSelect();
+        const savedUrl = localStorage.getItem("sc_gsheet_url") || "";
+        document.getElementById("gsheetUrlInput").value = savedUrl;
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function refreshAdminOrderSelect() {
+      const sel = document.getElementById("adminOrderSelect");
+      sel.innerHTML = `<option value="">-- Create New Order --</option>` +
+        savedOrders.map(o => `<option value="${o.id}">${o.id} (${TIMELINE_STEPS[o.statusStep]?.title || 'Order Placed'})</option>`).join("");
+      if (savedOrders.length > 0) {
+        sel.value = savedOrders[0].id;
+        populateAdminForm(savedOrders[0].id);
+      }
+    }
+
+    function populateAdminForm(orderId) {
+      const o = savedOrders.find(x => x.id === orderId);
+      if (!o) {
+        document.getElementById("adminOrderId").value = "";
+        document.getElementById("adminStatusStep").value = "2";
+        document.getElementById("adminCourier").value = "Delhivery";
+        document.getElementById("adminAwb").value = "";
+        document.getElementById("adminEta").value = "";
+        document.getElementById("adminTrackUrl").value = "";
+        document.getElementById("adminCustomer").value = "";
+        return;
+      }
+      document.getElementById("adminOrderId").value = o.id;
+      document.getElementById("adminStatusStep").value = String(o.statusStep ?? 0);
+      const courierSel = document.getElementById("adminCourier");
+      courierSel.value = Array.from(courierSel.options).some(opt => opt.value === o.courier) ? o.courier : "Other";
+      document.getElementById("adminAwb").value = o.awb || "";
+      document.getElementById("adminEta").value = o.estDelivery || "";
+      document.getElementById("adminTrackUrl").value = o.trackUrl || "";
+      document.getElementById("adminCustomer").value = o.customer || "";
+    }
+
+    function saveAdminLogistics(e) {
+      e.preventDefault();
+      const id = document.getElementById("adminOrderId").value.trim().toUpperCase();
+      if (!id) return showToast("Please enter an Order ID", "error");
+      const statusStep = parseInt(document.getElementById("adminStatusStep").value, 10);
+      const courier = document.getElementById("adminCourier").value;
+      const awb = document.getElementById("adminAwb").value.trim().toUpperCase();
+      const estDelivery = document.getElementById("adminEta").value.trim() || "TBD";
+      const trackUrl = document.getElementById("adminTrackUrl").value.trim();
+      const customer = document.getElementById("adminCustomer").value.trim() || "Valued Customer, India";
+
+      const existing = savedOrders.find(o => o.id.toUpperCase() === id);
+      if (existing) {
+        existing.statusStep = statusStep;
+        existing.courier = courier;
+        existing.awb = awb;
+        existing.estDelivery = estDelivery;
+        existing.trackUrl = trackUrl;
+        if (customer) existing.customer = customer;
+      } else {
+        savedOrders.unshift({
+          id,
+          date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+          estDelivery,
+          courier,
+          awb,
+          trackUrl,
+          customer,
+          payment: "Prepaid / Bulk",
+          total: 0,
+          statusStep,
+          items: ["Custom / Admin-added Ceramic Order"]
+        });
+      }
+      saveState();
+      renderRecentOrders();
+      refreshAdminOrderSelect();
+      document.getElementById("adminOrderSelect").value = id;
+      quickTrack(id);
+      showToast(`Logistics updated for ${id}!`, "success");
+    }
+
+    function resetOrdersToDemo() {
+      savedOrders = JSON.parse(JSON.stringify(DEMO_ORDERS));
+      saveState();
+      renderRecentOrders();
+      refreshAdminOrderSelect();
+      quickTrack("SC-2026-1042");
+      showToast("Orders reset to demo data", "success");
+    }
+
+    async function syncOrdersFromSheet() {
+      const url = document.getElementById("gsheetUrlInput").value.trim();
+      if (!url) return showToast("Paste a published Google Sheet CSV or JSON URL first", "error");
+      localStorage.setItem("sc_gsheet_url", url);
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Network error");
+        const text = await res.text();
+        let rows = [];
+        if (text.trim().startsWith("[") || text.trim().startsWith("{")) {
+          const parsed = JSON.parse(text);
+          rows = Array.isArray(parsed) ? parsed : (parsed.orders || []);
+        } else {
+          const lines = text.trim().split(/\r?\n/).filter(Boolean);
+          if (lines.length < 2) throw new Error("CSV has no data rows");
+          const headers = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
+          rows = lines.slice(1).map(line => {
+            const vals = line.split(",").map(v => v.trim().replace(/^"|"$/g, ""));
+            const obj = {};
+            headers.forEach((h, i) => obj[h] = vals[i] || "");
+            return obj;
+          });
+        }
+        let syncedCount = 0;
+        rows.forEach(r => {
+          const id = (r.id || r.orderId || "").toString().trim().toUpperCase();
+          if (!id) return;
+          const step = Math.min(4, Math.max(0, parseInt(r.statusStep ?? 0, 10) || 0));
+          const payload = {
+            id,
+            date: r.date || "Synced",
+            estDelivery: r.eta || r.estDelivery || "TBD",
+            courier: r.courier || "Delhivery",
+            awb: (r.awb || "").toUpperCase(),
+            trackUrl: r.trackUrl || "",
+            customer: r.customer || "Customer",
+            payment: r.payment || "Online",
+            total: parseFloat(r.total) || 0,
+            statusStep: step,
+            items: r.items ? String(r.items).split("|") : ["Synced Ceramic Order"]
+          };
+          const existing = savedOrders.find(o => o.id.toUpperCase() === id);
+          if (existing) Object.assign(existing, payload);
+          else savedOrders.unshift(payload);
+          syncedCount++;
+        });
+        saveState();
+        renderRecentOrders();
+        refreshAdminOrderSelect();
+        showToast(`Synced ${syncedCount} orders from Google Sheet!`, "success");
+      } catch (err) {
+        showToast("Could not sync sheet. Check URL is publicly published.", "error");
+      }
+    }
+
+    function renderRecentOrders() {
+      document.getElementById("recentOrdersList").innerHTML = savedOrders.map(o => `
+        <button onclick="quickTrack('${o.id}')" class="w-full text-left flex items-center justify-between p-3 rounded-xl bg-gray-50 hover:bg-brand-50 border border-gray-200 transition">
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-gray-900">${o.id}</div>
+            <div class="text-[11px] text-gray-500">${o.date} • ${TIMELINE_STEPS[o.statusStep].title}</div>
+          </div>
+          <div class="text-right">
+            <div class="font-extrabold text-sm text-brand-700">₹${o.total.toLocaleString('en-IN')}</div>
+            <div class="text-[10px] text-emerald-600 font-bold">Track →</div>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    // ==================== BULK ORDER PORTAL ====================
+    function initBulkPortal() {
+      const sel = document.getElementById("bulkProduct");
+      sel.innerHTML = PRODUCTS.map(p => `<option value="${p.id}">${p.name} (Retail ₹${p.price})</option>`).join("");
+      updateBulkEstimate();
+    }
+
+    function updateBulkEstimate() {
+      const pid = parseInt(document.getElementById("bulkProduct").value || 1);
+      const qty = Math.max(12, parseInt(document.getElementById("bulkQty").value || 12));
+      const p = PRODUCTS.find(x => x.id === pid);
+      const unit = getUnitPrice(p.price, qty);
+      document.getElementById("bulkEstimateTotal").textContent = `₹${(unit * qty).toLocaleString('en-IN')}`;
+      document.getElementById("bulkEstimateUnit").textContent = `₹${unit} / pc`;
+      document.getElementById("bulkEstimateTier").textContent = getTierLabel(qty);
+    }
+
+    function submitBulkQuote(e) {
+      e.preventDefault();
+      const p = PRODUCTS.find(x => x.id === parseInt(document.getElementById("bulkProduct").value));
+      const qty = document.getElementById("bulkQty").value;
+      const comp = document.getElementById("bulkCompany").value;
+      const city = document.getElementById("bulkCity").value;
+      const phone = document.getElementById("bulkPhone").value;
+      const total = document.getElementById("bulkEstimateTotal").textContent;
+      const msg = encodeURIComponent(
+        `Hello Shuhasti Ceramics!\n*Bulk Order Inquiry*\nCompany: ${comp}\nCity: ${city}\nPhone: ${phone}\nProduct: ${p.name}\nQuantity: ${qty} pcs\nEst. Quote: ${total}`
+      );
+      window.open(`https://wa.me/91${bulkTargetPhone}?text=${msg}`, "_blank");
+      showToast("Opening WhatsApp inquiry...", "success");
+    }
+
+    function toggleWaMenu() {
+      document.getElementById("waMenu").classList.toggle("hidden");
+    }
+
+    // ==================== INIT ====================
+    window.onload = function () {
+      renderCategoryChips();
+      renderCouponStrip();
+      renderProducts();
+      initBulkPortal();
+      updateBadges();
+      renderRecentOrders();
+      updateAuthUI();
+      autofillCustomerFields();
+    };
+  </script>
+
+  <!-- Firebase Authentication Module (auto-falls back to localStorage when config is not provided) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      sendPasswordResetEmail,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    if (typeof __firebase_config !== "undefined" && __firebase_config) {
+      try {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        window._scFirebaseAuth = auth;
+        window._scFirebaseSignIn = signInWithEmailAndPassword;
+        window._scFirebaseSignUp = createUserWithEmailAndPassword;
+        window._scFirebaseUpdateProfile = updateProfile;
+        window._scFirebaseReset = sendPasswordResetEmail;
+        window._scFirebaseSignOut = signOut;
+
+        onAuthStateChanged(auth, (user) => {
+          if (user && !currentUser) {
+            setLoggedInUser({
+              uid: user.uid,
+              name: user.displayName || user.email.split("@")[0],
+              email: user.email,
+              phone: user.phoneNumber || "",
+              accountType: "Retail Buyer"
+            });
+          }
+        });
+      } catch (e) {
+        console.warn("Firebase Auth unavailable, using localStorage fallback:", e);
+      }
+    }
+  </script>
+</body>
+</html>
